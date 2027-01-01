@@ -10,7 +10,7 @@ assert.equal(lines.length,80);
 const known=new Set(cases.map(x=>normalize(x.question)));
 const rows=[],stats={};
 for(const [i,line] of lines.entries()){
- const [group,first,message,must,avoid,source,fault]=line.split('|');
+ const [group,first,message,must,avoid,source,fault]=line.split(/\|(?![^()|]*\))/);
  assert(!known.has(normalize(message)),message);
  known.add(normalize(message));
  const ask=(message,fault)=>answerChat({message,session_id:'frozen-'+i},{demo:true,strictFacts:true,fault});
@@ -30,3 +30,4 @@ const digest=createHash('sha256').update(raw).digest('hex');
 const passed=rows.filter(x=>x.pass).length;
 console.table(stats);console.log({digest,passed,total:rows.length});
 save('holdout',{digest,passed,stats,rows});
+
