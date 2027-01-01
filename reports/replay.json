@@ -1,0 +1,223 @@
+[
+  {
+    "title": "换款与追问",
+    "turns": [
+      {
+        "message": "买3个云杉杯含刻字合计多少钱？",
+        "answer": "云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+        "ids": [
+          "cup-500",
+          "kb-custom-01"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.calculateCustomPrice",
+          "contract.calculateCustomPrice",
+          "rag.retrieve",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      },
+      {
+        "message": "换成远山杯，含刻字合计多少钱？",
+        "answer": "远山保温杯不支持刻字，请选择其他可定制商品。",
+        "ids": [
+          "cup-750"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "context.resolve_product"
+        ]
+      },
+      {
+        "message": "它的容量呢？",
+        "answer": "远山保温杯 · 129.00 元 · 750ml 316 不锈钢 可售 7 件",
+        "ids": [
+          "cup-750"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.getProductDetail",
+          "contract.getProductDetail",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "数量与预算",
+    "turns": [
+      {
+        "message": "买三个云杉杯含刻字合计多少钱？",
+        "answer": "云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+        "ids": [
+          "cup-500",
+          "kb-custom-01"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.calculateCustomPrice",
+          "contract.calculateCustomPrice",
+          "rag.retrieve",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      },
+      {
+        "message": "预算改成300元",
+        "answer": "超出预算 12.00 元。云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+        "ids": [
+          "cup-500",
+          "kb-custom-01"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.calculateCustomPrice",
+          "contract.calculateCustomPrice",
+          "rag.retrieve",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      },
+      {
+        "message": "改成5件呢？",
+        "answer": "超出预算 220.00 元。云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，5 件合计 520.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+        "ids": [
+          "cup-500",
+          "kb-custom-01"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.calculateCustomPrice",
+          "contract.calculateCustomPrice",
+          "rag.retrieve",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      },
+      {
+        "message": "如果不刻字呢？",
+        "answer": "超出预算 145.00 元。云杉保温杯不刻字，5 件合计 445.00 元。",
+        "ids": [
+          "cup-500"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.calculateCustomPrice",
+          "contract.calculateCustomPrice",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "批量与库存",
+    "turns": [
+      {
+        "message": "云杉杯买18件含刻字合计多少钱？",
+        "answer": "云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，18 件合计 1872.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+        "ids": [
+          "cup-500",
+          "kb-custom-01"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.calculateCustomPrice",
+          "contract.calculateCustomPrice",
+          "rag.retrieve",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      },
+      {
+        "message": "改成19件含刻字合计多少钱？",
+        "answer": "库存不足，差 1 件。云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，19 件合计 1976.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+        "ids": [
+          "cup-500",
+          "kb-custom-01"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.calculateCustomPrice",
+          "contract.calculateCustomPrice",
+          "rag.retrieve",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      },
+      {
+        "message": "改成50件含刻字合计多少钱？",
+        "answer": "云杉保温杯批量定制 50 件，需联系客服单独询价。库存不足，差 32 件。",
+        "ids": [
+          "cup-500",
+          "kb-custom-01"
+        ],
+        "steps": [
+          "merchant.chat",
+          "context.load",
+          "supervisor.plan",
+          "pi.turn",
+          "llm.generate",
+          "tool.calculateCustomPrice",
+          "contract.calculateCustomPrice",
+          "rag.retrieve",
+          "pi.turn",
+          "llm.generate",
+          "guard.citations",
+          "memory.save"
+        ]
+      }
+    ]
+  }
+]
