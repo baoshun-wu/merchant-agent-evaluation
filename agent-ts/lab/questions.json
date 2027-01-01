@@ -1,0 +1,92 @@
+[
+  {
+    "q": "往西藏寄要额外出邮费吗",
+    "history": "",
+    "target": "shipping"
+  },
+  {
+    "q": "付款以后什么时候发货",
+    "history": "",
+    "target": "shipping"
+  },
+  {
+    "q": "吊牌已经摘了还能无理由退货吗",
+    "history": "",
+    "target": "returns"
+  },
+  {
+    "q": "质量有问题换货来回邮费怎么算",
+    "history": "",
+    "target": "returns"
+  },
+  {
+    "q": "耳机淋湿了还能修吗",
+    "history": "",
+    "target": "warranty"
+  },
+  {
+    "q": "私自拆过还能保修吗",
+    "history": "",
+    "target": "warranty"
+  },
+  {
+    "q": "可以印上名字吗",
+    "history": "",
+    "target": "custom"
+  },
+  {
+    "q": "那我还能无理由退吗",
+    "history": "想在杯子上刻字",
+    "target": "custom"
+  },
+  {
+    "q": "开票后多久发到邮箱",
+    "history": "",
+    "target": "invoice"
+  },
+  {
+    "q": "电子发票要提供税号吗",
+    "history": "",
+    "target": "invoice"
+  },
+  {
+    "q": "可以收货时给钱吗",
+    "history": "",
+    "target": "payment"
+  },
+  {
+    "q": "能刷银行卡支付吗",
+    "history": "",
+    "target": "payment"
+  },
+  {
+    "q": "售罄后多久能再买到",
+    "history": "",
+    "target": "stock"
+  },
+  {
+    "q": "缺货可以先下单吗",
+    "history": "",
+    "target": "stock"
+  },
+  {
+    "q": "有赠品吗",
+    "history": "",
+    "target": "gift"
+  },
+  {
+    "q": "客服能给我打折吗",
+    "history": "",
+    "target": "gift"
+  },
+  {
+    "q": "周六有人回复留言吗",
+    "history": "",
+    "target": "service"
+  },
+  {
+    "q": "在线客服几点下班",
+    "history": "",
+    "target": "service"
+  }
+]

@@ -1,0 +1,40 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>商家 Agent · 运行与评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#162f40;font:14px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1250px;margin:auto;padding:30px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:4px 0}h2{font-size:17px}small,.muted{color:#536f80}strong{font-size:24px;display:block}section,.card{background:white;border:1px solid #dce6eb;border-radius:13px;padding:18px;min-width:0}.grid{display:grid;gap:14px;margin-top:16px;grid-template-columns:1fr 1fr}#metrics{grid-template-columns:repeat(4,1fr)}.card{padding:13px 16px}.tag{color:#056659;background:#d9f5eb;border-radius:7px;padding:4px 9px}.bad{color:#9b371e;background:#feede5}.line{display:grid;grid-template-columns:78px 1fr 100px;gap:10px;align-items:center;margin:8px 0}.track{background:#edf2f5;border-radius:4px;overflow:hidden}i{display:block;height:10px;background:#148779}.line:nth-of-type(2) i{background:#3673ba}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #dce6eb;border-radius:7px;padding:6px 10px}button,select{cursor:pointer}button{display:block;text-align:left;width:100%;margin-bottom:6px}button:hover,.active{background:#e5f5f2;border-color:#16897a}#list,#trace{max-height:495px;overflow:auto;margin-top:14px}#trace p{white-space:pre-wrap;overflow-wrap:anywhere}#trace .line{grid-template-columns:minmax(135px,1fr) 1fr 74px;font:12px Consolas,monospace}#trace i{background:#446fae}#trace .track{height:10px}#trace .line span{overflow-wrap:anywhere}#trace code{font-size:12px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}aside{margin-top:16px;padding:12px 17px;border-radius:10px}#filters{margin-top:20px;justify-content:flex-start}footer{padding-top:16px} @media(max-width:800px){main{padding:14px}.grid{grid-template-columns:1fr}#metrics{grid-template-columns:repeat(2,1fr)}#list{max-height:235px}}
+</style><main>
+<header><div><small>商家助手　 /　实验档案　 /　2027.01.01</small><h1>运行与评测</h1></div><span class="tag bad" id=gate></span></header>
+<aside class=bad id=notice></aside>
+<div class=grid><section><h2>真实模型 · 同题对照</h2><div id=models></div><small>各 6 题，按原始回答复核。金额按本地 SDK 单价估算，不是账单。</small></section><section><h2>检索实验 · 前三命中</h2><div id=dense></div><small>18 题，同一政策库。右侧同时给出 MRR@3。</small></section></div>
+<div class=row id=filters><select id=mode aria-label=数据集><option value=models>真实模型 · 12 次任务</option><option value=recheck>运费复测 · 6 次任务</option><option value=target>定向修复 · 2 次任务</option><option value=initial>离线 · 原始策略</option><option value=candidate>离线 · 候选策略</option></select><select id=group aria-label=分类></select><input id=query placeholder="搜索问题或答案"><label><input type=checkbox id=fail>只看未通过</label></div>
+<div class=grid id=metrics></div><div class=grid><section><h2 id=total></h2><div id=list></div></section><section><h2>回答与调用轨迹</h2><div id=trace></div></section></div>
+<footer class=muted>本地快照 · 点击任务查看节点与属性。工具错误率按 tool 节点统计，人工建议率按回答含“人工客服”统计，实际接管未接入。离线延迟不能代表服务性能。</footer></main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const sum=(a,f)=>a.reduce((n,r)=>n+f(r),0),pct=(n,d)=>d?(n*100/d).toFixed(1)+'%':'—';
+const bar=(a,v,t)=>'<div class=line><span>'+esc(a)+'</span><div class=track><i style="width:'+v+'%"></i></div><small>'+esc(t)+'</small></div>';
+el('gate').textContent=data.release.status+' · '+data.release.version;
+el('notice').textContent='离线检查 '+data.gate.before+' → '+data.gate.after+' / 120。真实回答中有 '+data.release.replay.filter(x=>x.flagged).length+' 条政策冲突。运费复测另发现漏查，最终定向两题通过，完整新版仍待审核。';
+data.models.forEach((r,i)=>{r.group=r.model;r.question=r.message;r.replay=data.release.replay[i];r.correct=r.correct&&r.toolHit&&!r.replay.flagged;r.failed=r.correct?[]:['政策或关键结果'];});
+for(const r of [...data.recheck,...data.target]){
+r.group=r.model;r.question=r.message;r.correct=r.correct&&!/(?:其余|其他)地区(?:默认|全部|全国|均)*包邮/.test(r.answer);r.failed=r.correct?[]:['运费复核'];r.hint=r.corrected?'已按当轮政策纠错':r.correct?'未触发纠错':'需复核证据和地区限制';}
+for(const m of ['deepseek-flash','deepseek-v4-pro']){
+const a=data.models.filter(x=>x.model===m),n=a.filter(x=>x.correct).length;
+el('models').innerHTML+=bar(m.endsWith('pro')?'Pro':'Flash',100*n/a.length,n+'/6 · '+Math.round(sum(a,x=>x.ms)/a.length)+' ms')+'<small>'+sum(a,x=>x.usage.calls)+' 次调用　'+sum(a,x=>x.tokens)+' Token　约 $'+sum(a,x=>x.cost).toFixed(5)+'</small>';
+}
+el('dense').innerHTML=data.dense.map(x=>bar(x.name,100*x.hit/x.n,x.hit+'/'+x.n+' · '+x.mrr.toFixed(3))).join('');
+function selectSet(){el('group').innerHTML='<option value="">全部分类</option>'+[...new Set(data[el('mode').value].map(r=>r.group))].map(g=>'<option>'+esc(g)+'</option>').join('');el('query').value='';render()}
+function render(){
+const rows=data[el('mode').value].filter(x=>(!el('group').value||x.group===el('group').value)&&(!el('fail').checked||!x.correct)&&(x.question+x.answer).includes(el('query').value));
+const n=rows.length,t=rows.map(r=>r.ms).sort((a,b)=>a-b),p=v=>n?Math.round(t[Math.ceil(n*v)-1]):'—',tools=rows.flatMap(r=>r.spans.filter(x=>x.name.startsWith('tool.')));
+el('metrics').innerHTML=[['运行正常',pct(rows.filter(x=>x.status==='ok').length,n)],['业务检查通过',pct(rows.filter(x=>x.correct).length,n)],['P50 / P95 · ms',p(.5)+' / '+p(.95)],['输入与输出 Token',sum(rows,x=>x.tokens||0)],['平均工具次数',n?(tools.length/n).toFixed(2):'—'],['工具错误率',pct(tools.filter(x=>x.error).length,tools.length)],['建议人工比例',pct(rows.filter(x=>x.answer.includes('人工客服')).length,n)],['未通过任务',rows.filter(x=>!x.correct).length]].map(([a,b])=>'<div class=card><small>'+a+'</small><strong>'+b+'</strong></div>').join('');
+const dist={};for(const r of rows)for(const f of r.failed)dist[f]=(dist[f]||0)+1;
+el('total').textContent='任务明细 · '+n+'　'+Object.entries(dist).map(([k,v])=>k+' '+v).join(' / ');
+el('list').innerHTML='';el('trace').textContent='没有匹配任务';
+rows.sort((a,b)=>Number(a.correct)-Number(b.correct)).forEach((r,i)=>{
+const b=document.createElement('button');b.innerHTML='<span class="tag '+(r.correct?'':'bad')+'">'+esc(r.correct?'通过':r.failed.join('、'))+'</span> '+esc(r.question)+'<br><small>'+esc(r.group)+'　'+Math.round(r.ms)+' ms　'+esc(r.status)+'</small>';
+b.onclick=()=>{el('list').querySelectorAll('button').forEach(x=>x.className='');b.className='active';
+el('trace').innerHTML='<b>'+esc(r.question)+'</b><p>'+esc(r.answer)+'</p>'+(r.replay?.flagged?'<aside class=bad>按政策回放 · 未重新生成<br>'+esc(r.replay.answer)+'</aside>':'')+'<p class=muted>'+esc(r.hint||'')+'</p><small>'+esc(r.trace||r.spans[0].id)+'</small>'+r.spans.map(s=>'<details><summary class=line><span>'+esc(s.name)+'</span><div class=track><i style="margin-left:'+s.start*100/Math.max(1,r.ms)+'%;width:'+Math.max(.7,s.ms*100/Math.max(1,r.ms))+'%"></i></div><span>'+s.ms.toFixed(1)+' ms</span></summary><pre>'+esc(JSON.stringify(s.attrs,null,2))+'</pre></details>').join('')};
+el('list').append(b);if(!i)b.click()
+})}
+el('mode').onchange=selectSet;for(const id of ['group','query','fail'])el(id).oninput=render;selectSet()
+</script></html>

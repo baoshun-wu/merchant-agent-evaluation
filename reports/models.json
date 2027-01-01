@@ -1,0 +1,2605 @@
+[
+  {
+    "i": 0,
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "message": "云杉杯买3个含刻字合计多少钱？",
+    "answer": "云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "getProductDetail",
+      "calculateCustomPrice",
+      "getCustomizationRules"
+    ],
+    "ids": [
+      "cup-500",
+      "kb-custom-01"
+    ],
+    "usage": {
+      "input": 1618,
+      "output": 186,
+      "cached": 1536,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 2232,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "984c19c620b289dd",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.52490234375,
+        "ms": 2229.9970703125,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "7fcc774210089b21",
+        "parent": "984c19c620b289dd",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 3,
+          "cart_custom": true,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 2.2626953125,
+        "ms": 1.162109375,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "e823990f54b63559",
+        "parent": "984c19c620b289dd",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 7.906005859375,
+        "ms": 0.099609375,
+        "error": false
+      },
+      {
+        "name": "context.product",
+        "id": "209b3f387fd88e17",
+        "parent": "984c19c620b289dd",
+        "attrs": {},
+        "start": 8.133544921875,
+        "ms": 1.273193359375,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "638c987966de64f5",
+        "parent": "209b3f387fd88e17",
+        "attrs": {
+          "forced": true
+        },
+        "start": 8.28955078125,
+        "ms": 1.099365234375,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "fc8347f3b9ca8647",
+        "parent": "638c987966de64f5",
+        "attrs": {
+          "version": 1
+        },
+        "start": 8.920166015625,
+        "ms": 0.40283203125,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "b0382dea3bd8d264",
+        "parent": "984c19c620b289dd",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 10.055908203125,
+        "ms": 1393.813720703125,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "72300ff3a64befdf",
+        "parent": "b0382dea3bd8d264",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 4,
+          "stop": "toolUse",
+          "input": 1307,
+          "output": 70,
+          "cache_read": 128
+        },
+        "start": 10.85986328125,
+        "ms": 1379.9150390625,
+        "error": false
+      },
+      {
+        "name": "tool.calculateCustomPrice",
+        "id": "8fe82b3737f6e214",
+        "parent": "b0382dea3bd8d264",
+        "attrs": {
+          "call_id": "call_00_jnUG86qGBjWRsbMPjPcK8783",
+          "executed": true
+        },
+        "start": 1391.0341796875,
+        "ms": 12.7265625,
+        "error": false
+      },
+      {
+        "name": "tool.getCustomizationRules",
+        "id": "bad0d805d01e8cba",
+        "parent": "b0382dea3bd8d264",
+        "attrs": {
+          "call_id": "call_01_EpZmRoEL46M3Nyb3FnV08817",
+          "executed": true
+        },
+        "start": 1395.20458984375,
+        "ms": 8.514892578125,
+        "error": false
+      },
+      {
+        "name": "contract.calculateCustomPrice",
+        "id": "5578b67f7e2fd1f6",
+        "parent": "8fe82b3737f6e214",
+        "attrs": {
+          "version": 2
+        },
+        "start": 1397.156494140625,
+        "ms": 6.363037109375,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "9077f976ce73a040",
+        "parent": "8fe82b3737f6e214",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01"
+          ],
+          "scores": [
+            0.16228
+          ],
+          "lexical": 1,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1398.442138671875,
+        "ms": 4.59423828125,
+        "error": false
+      },
+      {
+        "name": "contract.getCustomizationRules",
+        "id": "ee64b7609825eb70",
+        "parent": "bad0d805d01e8cba",
+        "attrs": {
+          "version": 1
+        },
+        "start": 1398.9443359375,
+        "ms": 4.528564453125,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "0a51f2f83dfbbb5f",
+        "parent": "bad0d805d01e8cba",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01",
+            "kb-returns-01"
+          ],
+          "scores": [
+            0.17548,
+            0.05802
+          ],
+          "lexical": 2,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1399.406494140625,
+        "ms": 3.800048828125,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "1126c44d24c45210",
+        "parent": "984c19c620b289dd",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 1403.88427734375,
+        "ms": 825.356201171875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "4190c2e8a46cdf82",
+        "parent": "1126c44d24c45210",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 7,
+          "stop": "stop",
+          "input": 311,
+          "output": 116,
+          "cache_read": 1408
+        },
+        "start": 1404.10595703125,
+        "ms": 825.091552734375,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "34127e45f445f4e5",
+        "parent": "984c19c620b289dd",
+        "attrs": {
+          "available": [
+            "cup-500",
+            "kb-custom-01",
+            "kb-returns-01"
+          ],
+          "used": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "valid": true
+        },
+        "start": 2229.3525390625,
+        "ms": 0.98876953125,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 0,
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "message": "云杉杯买3个含刻字合计多少钱？",
+    "answer": "云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "getProductDetail",
+      "calculateCustomPrice"
+    ],
+    "ids": [
+      "cup-500",
+      "kb-custom-01"
+    ],
+    "usage": {
+      "input": 1601,
+      "output": 141,
+      "cached": 1408,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 3047,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "bf0edafe8626259a",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.030517578125,
+        "ms": 3046.88720703125,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "1afd06bc86530afa",
+        "parent": "bf0edafe8626259a",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 3,
+          "cart_custom": true,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.211181640625,
+        "ms": 0.3623046875,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "228b677cc2b038cc",
+        "parent": "bf0edafe8626259a",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 2.085693359375,
+        "ms": 0.0498046875,
+        "error": false
+      },
+      {
+        "name": "context.product",
+        "id": "27076d8e749beb22",
+        "parent": "bf0edafe8626259a",
+        "attrs": {},
+        "start": 2.17236328125,
+        "ms": 0.540283203125,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "e4a7036ea854fa70",
+        "parent": "27076d8e749beb22",
+        "attrs": {
+          "forced": true
+        },
+        "start": 2.2060546875,
+        "ms": 0.49755859375,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "e3aea55e186c34a7",
+        "parent": "e4a7036ea854fa70",
+        "attrs": {
+          "version": 1
+        },
+        "start": 2.584716796875,
+        "ms": 0.10400390625,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "4e1b196bbd3567d6",
+        "parent": "bf0edafe8626259a",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 2.841552734375,
+        "ms": 1255.04736328125,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "806fbee6ca8f47ef",
+        "parent": "4e1b196bbd3567d6",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 4,
+          "stop": "toolUse",
+          "input": 1444,
+          "output": 62,
+          "cache_read": 0
+        },
+        "start": 3.10302734375,
+        "ms": 1252.843017578125,
+        "error": false
+      },
+      {
+        "name": "tool.calculateCustomPrice",
+        "id": "2fdb28a1ab15c462",
+        "parent": "4e1b196bbd3567d6",
+        "attrs": {
+          "call_id": "call_00_p2kd63JgKI6SSDtcLYeV4072",
+          "executed": true
+        },
+        "start": 1255.979736328125,
+        "ms": 1.855712890625,
+        "error": false
+      },
+      {
+        "name": "contract.calculateCustomPrice",
+        "id": "d1d644aa016c51b3",
+        "parent": "2fdb28a1ab15c462",
+        "attrs": {
+          "version": 2
+        },
+        "start": 1256.96435546875,
+        "ms": 0.83935546875,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "24b6ae96a6532107",
+        "parent": "2fdb28a1ab15c462",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01"
+          ],
+          "scores": [
+            0.16228
+          ],
+          "lexical": 1,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1257.065185546875,
+        "ms": 0.579833984375,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "1163532744833de7",
+        "parent": "bf0edafe8626259a",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 1257.8974609375,
+        "ms": 1788.689208984375,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "6d52a2710bcd3444",
+        "parent": "1163532744833de7",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 6,
+          "stop": "stop",
+          "input": 157,
+          "output": 79,
+          "cache_read": 1408
+        },
+        "start": 1258.11572265625,
+        "ms": 1788.43798828125,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "bd28613e18a9b718",
+        "parent": "bf0edafe8626259a",
+        "attrs": {
+          "available": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "used": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "valid": true
+        },
+        "start": 3046.615478515625,
+        "ms": 0.27392578125,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 1,
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "message": "云杉杯买50个含刻字合计多少钱？",
+    "answer": "云杉保温杯批量定制 50 件，需联系客服单独询价。库存不足，差 32 件。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "getProductDetail",
+      "calculateCustomPrice",
+      "checkStock"
+    ],
+    "ids": [
+      "cup-500",
+      "kb-custom-01"
+    ],
+    "usage": {
+      "input": 1505,
+      "output": 183,
+      "cached": 1536,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 1564,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "a5f652008a5d586e",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.022216796875,
+        "ms": 1563.672607421875,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "b0a3cbad2fef06e6",
+        "parent": "a5f652008a5d586e",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 50,
+          "cart_custom": true,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.222900390625,
+        "ms": 0.14599609375,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "4c46c9a6807ad1c7",
+        "parent": "a5f652008a5d586e",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.514404296875,
+        "ms": 0.041748046875,
+        "error": false
+      },
+      {
+        "name": "context.product",
+        "id": "0d88978331367b79",
+        "parent": "a5f652008a5d586e",
+        "attrs": {},
+        "start": 1.590087890625,
+        "ms": 0.294189453125,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "e89e85a80b7301a5",
+        "parent": "0d88978331367b79",
+        "attrs": {
+          "forced": true
+        },
+        "start": 1.617919921875,
+        "ms": 0.258056640625,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "72a28f2279f21600",
+        "parent": "e89e85a80b7301a5",
+        "attrs": {
+          "version": 1
+        },
+        "start": 1.78515625,
+        "ms": 0.07861328125,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "e86725c617f50f0c",
+        "parent": "a5f652008a5d586e",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 1.972412109375,
+        "ms": 635.50732421875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "f70d7811deb9e67c",
+        "parent": "e86725c617f50f0c",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 4,
+          "stop": "toolUse",
+          "input": 1307,
+          "output": 86,
+          "cache_read": 128
+        },
+        "start": 2.16357421875,
+        "ms": 632.268310546875,
+        "error": false
+      },
+      {
+        "name": "tool.calculateCustomPrice",
+        "id": "5bc193347e5f0275",
+        "parent": "e86725c617f50f0c",
+        "attrs": {
+          "call_id": "call_00_FAWZ5nwXvYddZDhgvs4z5314",
+          "executed": true
+        },
+        "start": 634.49658203125,
+        "ms": 2.932861328125,
+        "error": false
+      },
+      {
+        "name": "tool.checkStock",
+        "id": "bb1ce13d298a67d9",
+        "parent": "e86725c617f50f0c",
+        "attrs": {
+          "call_id": "call_01_Mb7Gv7lQGhfE7OL7VuDs6009",
+          "executed": true
+        },
+        "start": 635.07568359375,
+        "ms": 2.321533203125,
+        "error": false
+      },
+      {
+        "name": "contract.calculateCustomPrice",
+        "id": "d6a9ae8847373970",
+        "parent": "5bc193347e5f0275",
+        "attrs": {
+          "version": 2
+        },
+        "start": 635.743408203125,
+        "ms": 1.626708984375,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "1f7a5f1dc3ed1d37",
+        "parent": "5bc193347e5f0275",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01"
+          ],
+          "scores": [
+            0.16228
+          ],
+          "lexical": 1,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 635.893310546875,
+        "ms": 1.320068359375,
+        "error": false
+      },
+      {
+        "name": "contract.checkStock",
+        "id": "bbfa8cce3ea5fc8d",
+        "parent": "bb1ce13d298a67d9",
+        "attrs": {
+          "version": 1
+        },
+        "start": 636.130126953125,
+        "ms": 1.195068359375,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "aac7445f7074cfc8",
+        "parent": "a5f652008a5d586e",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 637.490478515625,
+        "ms": 925.828857421875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "cf96002a48e303ee",
+        "parent": "aac7445f7074cfc8",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 7,
+          "stop": "stop",
+          "input": 198,
+          "output": 97,
+          "cache_read": 1408
+        },
+        "start": 637.83837890625,
+        "ms": 925.430419921875,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "19f059bfa9f3a27d",
+        "parent": "a5f652008a5d586e",
+        "attrs": {
+          "available": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "used": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "valid": true
+        },
+        "start": 1563.3798828125,
+        "ms": 0.28271484375,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 1,
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "message": "云杉杯买50个含刻字合计多少钱？",
+    "answer": "云杉保温杯批量定制 50 件，需联系客服单独询价。库存不足，差 32 件。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "getProductDetail",
+      "calculateCustomPrice",
+      "getCustomizationRules"
+    ],
+    "ids": [
+      "cup-500",
+      "kb-custom-01"
+    ],
+    "usage": {
+      "input": 1792,
+      "output": 239,
+      "cached": 1408,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 4434,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "cd6264fa67b77e06",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.036865234375,
+        "ms": 4433.38525390625,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "c04757c2450c374b",
+        "parent": "cd6264fa67b77e06",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 50,
+          "cart_custom": true,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.2119140625,
+        "ms": 0.16845703125,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "2c5aa152d7ceaf7d",
+        "parent": "cd6264fa67b77e06",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.993408203125,
+        "ms": 0.08447265625,
+        "error": false
+      },
+      {
+        "name": "context.product",
+        "id": "aa865ca27eb4b007",
+        "parent": "cd6264fa67b77e06",
+        "attrs": {},
+        "start": 2.127685546875,
+        "ms": 0.470458984375,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "f1e42a4b10d9bf3f",
+        "parent": "aa865ca27eb4b007",
+        "attrs": {
+          "forced": true
+        },
+        "start": 2.1767578125,
+        "ms": 0.396240234375,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "2d7667985609f4d7",
+        "parent": "f1e42a4b10d9bf3f",
+        "attrs": {
+          "version": 1
+        },
+        "start": 2.4169921875,
+        "ms": 0.13134765625,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "e17313e2dceb7524",
+        "parent": "cd6264fa67b77e06",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 2.713134765625,
+        "ms": 1398.957763671875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "f347219daeee1f02",
+        "parent": "e17313e2dceb7524",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 4,
+          "stop": "toolUse",
+          "input": 1444,
+          "output": 97,
+          "cache_read": 0
+        },
+        "start": 2.885986328125,
+        "ms": 1394.62158203125,
+        "error": false
+      },
+      {
+        "name": "tool.calculateCustomPrice",
+        "id": "687fd345f14557fa",
+        "parent": "e17313e2dceb7524",
+        "attrs": {
+          "call_id": "call_00_VbVcK3G2QfJnL1PNeAjr1497",
+          "executed": true
+        },
+        "start": 1397.5830078125,
+        "ms": 3.951904296875,
+        "error": false
+      },
+      {
+        "name": "tool.getCustomizationRules",
+        "id": "fc080eca1c65be22",
+        "parent": "e17313e2dceb7524",
+        "attrs": {
+          "call_id": "call_01_MiyF8NoC2owb9e0wOFRV2803",
+          "executed": true
+        },
+        "start": 1398.37353515625,
+        "ms": 3.1337890625,
+        "error": false
+      },
+      {
+        "name": "contract.calculateCustomPrice",
+        "id": "f8aba6314b604b5f",
+        "parent": "687fd345f14557fa",
+        "attrs": {
+          "version": 2
+        },
+        "start": 1398.8779296875,
+        "ms": 2.558837890625,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "8e629c7be3d04e4d",
+        "parent": "687fd345f14557fa",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01"
+          ],
+          "scores": [
+            0.16228
+          ],
+          "lexical": 1,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1398.974853515625,
+        "ms": 2.26806640625,
+        "error": false
+      },
+      {
+        "name": "contract.getCustomizationRules",
+        "id": "981f0beb65c2d43c",
+        "parent": "fc080eca1c65be22",
+        "attrs": {
+          "version": 1
+        },
+        "start": 1399.304443359375,
+        "ms": 2.09326171875,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "81c270f8dfbedc77",
+        "parent": "fc080eca1c65be22",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01",
+            "kb-returns-01"
+          ],
+          "scores": [
+            0.17548,
+            0.05802
+          ],
+          "lexical": 2,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1399.379638671875,
+        "ms": 1.93603515625,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "220be2f8bc438083",
+        "parent": "cd6264fa67b77e06",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 1401.689697265625,
+        "ms": 3030.878662109375,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "fef860c1732a4863",
+        "parent": "220be2f8bc438083",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 7,
+          "stop": "stop",
+          "input": 348,
+          "output": 142,
+          "cache_read": 1408
+        },
+        "start": 1402.084716796875,
+        "ms": 3030.42626953125,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "25768ff150743db7",
+        "parent": "cd6264fa67b77e06",
+        "attrs": {
+          "available": [
+            "cup-500",
+            "kb-custom-01",
+            "kb-returns-01"
+          ],
+          "used": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "valid": true
+        },
+        "start": 4432.610107421875,
+        "ms": 0.662841796875,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 2,
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "message": "寄往新疆要补多少运费？",
+    "answer": "寄往新疆需补运费 10 元，其余地区全国包邮。付款后 48 小时内发货，节假日顺延。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "searchKnowledge"
+    ],
+    "ids": [
+      "kb-shipping-01"
+    ],
+    "usage": {
+      "input": 1469,
+      "output": 89,
+      "cached": 1408,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 1413,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "d75e254420ae274f",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.039794921875,
+        "ms": 1412.912841796875,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "9afac3a2dca8f833",
+        "parent": "d75e254420ae274f",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.24853515625,
+        "ms": 0.485107421875,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "1ec13ab14aab5911",
+        "parent": "d75e254420ae274f",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 3.438232421875,
+        "ms": 0.087158203125,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "ac6c1bf0c7af3042",
+        "parent": "d75e254420ae274f",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 3.742919921875,
+        "ms": 910.156982421875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "c7c4b3580fd53e1f",
+        "parent": "ac6c1bf0c7af3042",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 3,
+          "stop": "toolUse",
+          "input": 1180,
+          "output": 46,
+          "cache_read": 128
+        },
+        "start": 4.078125,
+        "ms": 908.225341796875,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "0f31b23969c928f5",
+        "parent": "ac6c1bf0c7af3042",
+        "attrs": {
+          "call_id": "call_00_5ZlUxoTp785NI2cQfAi20563",
+          "executed": true
+        },
+        "start": 912.353515625,
+        "ms": 1.51220703125,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "3149b0af776e005f",
+        "parent": "0f31b23969c928f5",
+        "attrs": {
+          "version": 1
+        },
+        "start": 913.091064453125,
+        "ms": 0.734375,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "cf0101126086c9b1",
+        "parent": "0f31b23969c928f5",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": false,
+          "corpus": 9,
+          "ids": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "scores": [
+            0.04688,
+            0.02662,
+            0.01684
+          ],
+          "lexical": 3,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 913.17529296875,
+        "ms": 0.60107421875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "8cc41e46b7678ab6",
+        "parent": "d75e254420ae274f",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 913.9072265625,
+        "ms": 498.78466796875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "b26d5113b83c837a",
+        "parent": "8cc41e46b7678ab6",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 5,
+          "stop": "stop",
+          "input": 289,
+          "output": 43,
+          "cache_read": 1280
+        },
+        "start": 914.138427734375,
+        "ms": 498.51708984375,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "3efb61b50e57f6d9",
+        "parent": "d75e254420ae274f",
+        "attrs": {
+          "available": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "used": [
+            "kb-shipping-01"
+          ],
+          "valid": true
+        },
+        "start": 1412.735595703125,
+        "ms": 0.1611328125,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 2,
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "message": "寄往新疆要补多少运费？",
+    "answer": "寄往新疆需补运费 10 元。全国默认包邮，新疆、西藏、内蒙古等偏远地区需额外补运费 10 元。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "searchKnowledge"
+    ],
+    "ids": [
+      "kb-shipping-01"
+    ],
+    "usage": {
+      "input": 1366,
+      "output": 93,
+      "cached": 1536,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 2260,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "8d58497bacc0c85f",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.032958984375,
+        "ms": 2259.98828125,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "ccae3ca44b288126",
+        "parent": "8d58497bacc0c85f",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.1845703125,
+        "ms": 0.450927734375,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "e970eadd6e475198",
+        "parent": "8d58497bacc0c85f",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 2.093017578125,
+        "ms": 0.057373046875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "b67e9c626ebfcf6d",
+        "parent": "8d58497bacc0c85f",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 2.359375,
+        "ms": 1262.205322265625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "e136a89b14530738",
+        "parent": "b67e9c626ebfcf6d",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 3,
+          "stop": "toolUse",
+          "input": 1061,
+          "output": 53,
+          "cache_read": 256
+        },
+        "start": 2.65478515625,
+        "ms": 1258.76806640625,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "0e0bd5f878dbd121",
+        "parent": "b67e9c626ebfcf6d",
+        "attrs": {
+          "call_id": "call_00_AODutIjoPZifqHP2aahy3109",
+          "executed": true
+        },
+        "start": 1261.4853515625,
+        "ms": 3.020751953125,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "d38b354affb694a9",
+        "parent": "0e0bd5f878dbd121",
+        "attrs": {
+          "version": 1
+        },
+        "start": 1262.479248046875,
+        "ms": 1.962158203125,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "13c77a7f0fdb65c7",
+        "parent": "0e0bd5f878dbd121",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": false,
+          "corpus": 9,
+          "ids": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "scores": [
+            0.04504,
+            0.04275,
+            0.01684
+          ],
+          "lexical": 3,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1262.600341796875,
+        "ms": 1.791748046875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "797e20ca5df26656",
+        "parent": "8d58497bacc0c85f",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 1264.576904296875,
+        "ms": 995.15380859375,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "34cfc220febd1f2f",
+        "parent": "797e20ca5df26656",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 5,
+          "stop": "stop",
+          "input": 305,
+          "output": 40,
+          "cache_read": 1280
+        },
+        "start": 1264.931640625,
+        "ms": 994.76123046875,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "3852028f050eaf78",
+        "parent": "8d58497bacc0c85f",
+        "attrs": {
+          "available": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "used": [
+            "kb-shipping-01"
+          ],
+          "valid": true
+        },
+        "start": 2259.7685546875,
+        "ms": 0.173583984375,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 3,
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "message": "远山杯的容量是多少？",
+    "answer": "远山保温杯的容量是 750ml，材质为 316 不锈钢。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "getProductDetail"
+    ],
+    "ids": [
+      "cup-750"
+    ],
+    "usage": {
+      "input": 1287,
+      "output": 22,
+      "cached": 128,
+      "cost": 0,
+      "calls": 1
+    },
+    "ms": 394,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "ee5663a6c54c065c",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.028076171875,
+        "ms": 394.0625,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "4db26de3b097409c",
+        "parent": "ee5663a6c54c065c",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.1806640625,
+        "ms": 0.1474609375,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "fca4dc03dce3c721",
+        "parent": "ee5663a6c54c065c",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.7744140625,
+        "ms": 0.06640625,
+        "error": false
+      },
+      {
+        "name": "context.product",
+        "id": "27ba8c0f4b413f60",
+        "parent": "ee5663a6c54c065c",
+        "attrs": {},
+        "start": 1.886962890625,
+        "ms": 0.38330078125,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "68d3ec08a9ea3114",
+        "parent": "27ba8c0f4b413f60",
+        "attrs": {
+          "forced": true
+        },
+        "start": 1.92529296875,
+        "ms": 0.33203125,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "167f4baec44f14f7",
+        "parent": "68d3ec08a9ea3114",
+        "attrs": {
+          "version": 1
+        },
+        "start": 2.12890625,
+        "ms": 0.11181640625,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "605b4f64f7e008a7",
+        "parent": "ee5663a6c54c065c",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 2.458984375,
+        "ms": 391.4150390625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "7d463dd5efab08ca",
+        "parent": "605b4f64f7e008a7",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 4,
+          "stop": "stop",
+          "input": 1287,
+          "output": 22,
+          "cache_read": 128
+        },
+        "start": 2.742431640625,
+        "ms": 391.095458984375,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "cefc2583022db458",
+        "parent": "ee5663a6c54c065c",
+        "attrs": {
+          "available": [
+            "cup-750"
+          ],
+          "used": [
+            "cup-750"
+          ],
+          "valid": true
+        },
+        "start": 393.912109375,
+        "ms": 0.14453125,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 3,
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "message": "远山杯的容量是多少？",
+    "answer": "远山保温杯（cup-750）容量是 750ml，材质为 316 不锈钢。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "getProductDetail"
+    ],
+    "ids": [
+      "cup-750"
+    ],
+    "usage": {
+      "input": 1168,
+      "output": 26,
+      "cached": 256,
+      "cost": 0,
+      "calls": 1
+    },
+    "ms": 790,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "267081d59b9bed7f",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.03076171875,
+        "ms": 789.88671875,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "cb8987f87332c82d",
+        "parent": "267081d59b9bed7f",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.199462890625,
+        "ms": 0.30517578125,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "acd61428730d3759",
+        "parent": "267081d59b9bed7f",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 2.916015625,
+        "ms": 0.065185546875,
+        "error": false
+      },
+      {
+        "name": "context.product",
+        "id": "7b1b0949892f9b02",
+        "parent": "267081d59b9bed7f",
+        "attrs": {},
+        "start": 3.03125,
+        "ms": 0.364990234375,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "e54c202e530d6a7e",
+        "parent": "7b1b0949892f9b02",
+        "attrs": {
+          "forced": true
+        },
+        "start": 3.072265625,
+        "ms": 0.31005859375,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "2c924935d49d0956",
+        "parent": "e54c202e530d6a7e",
+        "attrs": {
+          "version": 1
+        },
+        "start": 3.260498046875,
+        "ms": 0.10302734375,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "a296c4b509b330ff",
+        "parent": "267081d59b9bed7f",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 3.528076171875,
+        "ms": 786.2529296875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "7cfe4faf7255de0e",
+        "parent": "a296c4b509b330ff",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 4,
+          "stop": "stop",
+          "input": 1168,
+          "output": 26,
+          "cache_read": 256
+        },
+        "start": 3.7685546875,
+        "ms": 785.990234375,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "fd81218f5d7033d1",
+        "parent": "267081d59b9bed7f",
+        "attrs": {
+          "available": [
+            "cup-750"
+          ],
+          "used": [
+            "cup-750"
+          ],
+          "valid": true
+        },
+        "start": 789.804443359375,
+        "ms": 0.0859375,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 4,
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "message": "这个杯子能无理由退货吗？",
+    "previous": "这个杯子要刻字",
+    "answer": "刻字后不支持7天无理由退货，因为定制商品属于例外。\n\n这款云杉保温杯支持刻字，最多12个字符，每件加收15元，定制周期3-5个工作日。按1件、刻字按上限以内统一报价，总价104.00元（杯子89.00元+刻字15元）。\n\n若收到后是质量问题，15天内仍可换货，往返运费由商家承担，与无理由退货不同。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "searchKnowledge",
+      "getProductDetail",
+      "calculateCustomPrice"
+    ],
+    "ids": [
+      "kb-custom-01",
+      "cup-500",
+      "kb-returns-01"
+    ],
+    "usage": {
+      "input": 1679,
+      "output": 216,
+      "cached": 1664,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 1417,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "bfa3a23eaf82f49a",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.019775390625,
+        "ms": 1416.600830078125,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "bbd8b34110d4d599",
+        "parent": "bfa3a23eaf82f49a",
+        "attrs": {
+          "messages": 1,
+          "cart_quantity": 0,
+          "cart_custom": true,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.13671875,
+        "ms": 0.264892578125,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "2d26110ca5c1d330",
+        "parent": "bfa3a23eaf82f49a",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.280029296875,
+        "ms": 0.043212890625,
+        "error": false
+      },
+      {
+        "name": "context.refresh",
+        "id": "d8038ea12f0602a5",
+        "parent": "bfa3a23eaf82f49a",
+        "attrs": {},
+        "start": 1.422119140625,
+        "ms": 1.463623046875,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "269dfda3883e5f03",
+        "parent": "d8038ea12f0602a5",
+        "attrs": {
+          "forced": true
+        },
+        "start": 1.46533203125,
+        "ms": 1.4072265625,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "b165e43f9b698144",
+        "parent": "269dfda3883e5f03",
+        "attrs": {
+          "version": 1
+        },
+        "start": 1.6357421875,
+        "ms": 1.225830078125,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "f81ea1a4f10fab24",
+        "parent": "269dfda3883e5f03",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01",
+            "kb-returns-01",
+            "kb-stock-01"
+          ],
+          "scores": [
+            0.16453,
+            0.05874,
+            0.01652
+          ],
+          "lexical": 5,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1.8291015625,
+        "ms": 0.9951171875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "fc5addea48cd148b",
+        "parent": "bfa3a23eaf82f49a",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 2.984375,
+        "ms": 505.951416015625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "ec8308b0734019ae",
+        "parent": "fc5addea48cd148b",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 5,
+          "stop": "toolUse",
+          "input": 1438,
+          "output": 87,
+          "cache_read": 128
+        },
+        "start": 3.159423828125,
+        "ms": 504.406982421875,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "87c86dd32ed5f168",
+        "parent": "fc5addea48cd148b",
+        "attrs": {
+          "call_id": "call_00_JdG7kUR6iE5AfJdjSSNz8281",
+          "executed": true
+        },
+        "start": 507.602783203125,
+        "ms": 1.284423828125,
+        "error": false
+      },
+      {
+        "name": "tool.calculateCustomPrice",
+        "id": "3dc3ab290eeb8c3b",
+        "parent": "fc5addea48cd148b",
+        "attrs": {
+          "call_id": "call_01_5pXhdq1ezsfq7iO0SAI87327",
+          "executed": true
+        },
+        "start": 507.84033203125,
+        "ms": 1.068603515625,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "7aad529346ea9865",
+        "parent": "87c86dd32ed5f168",
+        "attrs": {
+          "version": 1
+        },
+        "start": 508.163818359375,
+        "ms": 0.635498046875,
+        "error": false
+      },
+      {
+        "name": "contract.calculateCustomPrice",
+        "id": "2b03e62eee211707",
+        "parent": "3dc3ab290eeb8c3b",
+        "attrs": {
+          "version": 2
+        },
+        "start": 508.3447265625,
+        "ms": 0.5517578125,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "a3cbfccd8e09c787",
+        "parent": "3dc3ab290eeb8c3b",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01"
+          ],
+          "scores": [
+            0.16228
+          ],
+          "lexical": 1,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 508.390869140625,
+        "ms": 0.38916015625,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "6efc5286a9760293",
+        "parent": "bfa3a23eaf82f49a",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 508.9541015625,
+        "ms": 907.4267578125,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "2aca55dadef7faba",
+        "parent": "6efc5286a9760293",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 8,
+          "stop": "stop",
+          "input": 241,
+          "output": 129,
+          "cache_read": 1536
+        },
+        "start": 509.15478515625,
+        "ms": 907.200439453125,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "a3c7fb5b1b83fcd1",
+        "parent": "bfa3a23eaf82f49a",
+        "attrs": {
+          "available": [
+            "kb-custom-01",
+            "kb-returns-01",
+            "kb-stock-01",
+            "cup-500"
+          ],
+          "used": [
+            "kb-custom-01",
+            "cup-500",
+            "kb-returns-01"
+          ],
+          "valid": true
+        },
+        "start": 1416.412841796875,
+        "ms": 0.18017578125,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 4,
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "message": "这个杯子能无理由退货吗？",
+    "previous": "这个杯子要刻字",
+    "answer": "这个杯子刻字后不支持 7 天无理由退货。\n\n定制商品（刻字）明确排除在无理由退换之外。但如果出现质量问题，15 天内可换货，往返运费由商家承担。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "searchKnowledge"
+    ],
+    "ids": [
+      "kb-custom-01",
+      "kb-returns-01"
+    ],
+    "usage": {
+      "input": 1319,
+      "output": 64,
+      "cached": 256,
+      "cost": 0,
+      "calls": 1
+    },
+    "ms": 1618,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "113bb7522bf0ee42",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.02294921875,
+        "ms": 1618.080078125,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "a04e317a8fbd00b0",
+        "parent": "113bb7522bf0ee42",
+        "attrs": {
+          "messages": 1,
+          "cart_quantity": 0,
+          "cart_custom": true,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.172607421875,
+        "ms": 0.128662109375,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "80dcc75e3245f67a",
+        "parent": "113bb7522bf0ee42",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.1845703125,
+        "ms": 0.03369140625,
+        "error": false
+      },
+      {
+        "name": "context.refresh",
+        "id": "c46818ede9443c3e",
+        "parent": "113bb7522bf0ee42",
+        "attrs": {},
+        "start": 1.295166015625,
+        "ms": 1.161376953125,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "bdf13321eb2d317f",
+        "parent": "c46818ede9443c3e",
+        "attrs": {
+          "forced": true
+        },
+        "start": 1.320556640625,
+        "ms": 1.1259765625,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "2b0398fb54423928",
+        "parent": "bdf13321eb2d317f",
+        "attrs": {
+          "version": 1
+        },
+        "start": 1.912841796875,
+        "ms": 0.5244140625,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "a9bb41ad0bad55ec",
+        "parent": "bdf13321eb2d317f",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01",
+            "kb-returns-01",
+            "kb-stock-01"
+          ],
+          "scores": [
+            0.16453,
+            0.05874,
+            0.01652
+          ],
+          "lexical": 5,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 2.019287109375,
+        "ms": 0.396240234375,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "701971a4d8d0b346",
+        "parent": "113bb7522bf0ee42",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 2.594482421875,
+        "ms": 1615.2568359375,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "d3c7f2f69459b73e",
+        "parent": "701971a4d8d0b346",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 5,
+          "stop": "stop",
+          "input": 1319,
+          "output": 64,
+          "cache_read": 256
+        },
+        "start": 2.764404296875,
+        "ms": 1615.041259765625,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "cef04d21c5e46182",
+        "parent": "113bb7522bf0ee42",
+        "attrs": {
+          "available": [
+            "kb-custom-01",
+            "kb-returns-01",
+            "kb-stock-01"
+          ],
+          "used": [
+            "kb-custom-01",
+            "kb-returns-01"
+          ],
+          "valid": true
+        },
+        "start": 1617.896728515625,
+        "ms": 0.1767578125,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 5,
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "message": "买3个云杉杯含刻字合计多少钱？",
+    "previous": "总预算300元",
+    "answer": "超出预算 12.00 元。云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "getProductDetail",
+      "calculateCustomPrice",
+      "getCustomizationRules"
+    ],
+    "ids": [
+      "cup-500",
+      "kb-custom-01"
+    ],
+    "usage": {
+      "input": 1644,
+      "output": 217,
+      "cached": 1536,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 1401,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "697898c42b2c3f89",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.021728515625,
+        "ms": 1400.586669921875,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "7c1c25c66f159e78",
+        "parent": "697898c42b2c3f89",
+        "attrs": {
+          "messages": 1,
+          "cart_quantity": 3,
+          "cart_custom": true,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.247314453125,
+        "ms": 0.4404296875,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "b539d94c99683286",
+        "parent": "697898c42b2c3f89",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 2.059814453125,
+        "ms": 0.058349609375,
+        "error": false
+      },
+      {
+        "name": "context.product",
+        "id": "9de7b963ec6643d1",
+        "parent": "697898c42b2c3f89",
+        "attrs": {},
+        "start": 2.156005859375,
+        "ms": 0.353271484375,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "391f569141cbb729",
+        "parent": "9de7b963ec6643d1",
+        "attrs": {
+          "forced": true
+        },
+        "start": 2.194580078125,
+        "ms": 0.271484375,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "a27287b5787c9937",
+        "parent": "391f569141cbb729",
+        "attrs": {
+          "version": 1
+        },
+        "start": 2.369384765625,
+        "ms": 0.08154296875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "ecf0846d791fa1db",
+        "parent": "697898c42b2c3f89",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 2.634033203125,
+        "ms": 429.06103515625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "47ad8da496bcdb50",
+        "parent": "ecf0846d791fa1db",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 5,
+          "stop": "toolUse",
+          "input": 1320,
+          "output": 70,
+          "cache_read": 128
+        },
+        "start": 2.994140625,
+        "ms": 426.52978515625,
+        "error": false
+      },
+      {
+        "name": "tool.calculateCustomPrice",
+        "id": "722357aef089eb62",
+        "parent": "ecf0846d791fa1db",
+        "attrs": {
+          "call_id": "call_00_XicJ64keO1Z7Ke863a3a2919",
+          "executed": true
+        },
+        "start": 429.553466796875,
+        "ms": 2.126220703125,
+        "error": false
+      },
+      {
+        "name": "tool.getCustomizationRules",
+        "id": "760aebe9f14218ef",
+        "parent": "ecf0846d791fa1db",
+        "attrs": {
+          "call_id": "call_01_tDgGvVf3Qz1X5mvLoZP52246",
+          "executed": true
+        },
+        "start": 429.811767578125,
+        "ms": 1.857666015625,
+        "error": false
+      },
+      {
+        "name": "contract.calculateCustomPrice",
+        "id": "25cad94536a53bc4",
+        "parent": "722357aef089eb62",
+        "attrs": {
+          "version": 2
+        },
+        "start": 430.085205078125,
+        "ms": 1.572265625,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "aed5bb7bd7e8109f",
+        "parent": "722357aef089eb62",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01"
+          ],
+          "scores": [
+            0.16228
+          ],
+          "lexical": 1,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 430.1435546875,
+        "ms": 1.40478515625,
+        "error": false
+      },
+      {
+        "name": "contract.getCustomizationRules",
+        "id": "003ecaf2b09708ce",
+        "parent": "760aebe9f14218ef",
+        "attrs": {
+          "version": 1
+        },
+        "start": 430.232666015625,
+        "ms": 1.40869140625,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "e91a8eb30323b6b5",
+        "parent": "760aebe9f14218ef",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01",
+            "kb-returns-01"
+          ],
+          "scores": [
+            0.17548,
+            0.05802
+          ],
+          "lexical": 2,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 430.254638671875,
+        "ms": 1.332275390625,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "2758759ade42fdf4",
+        "parent": "697898c42b2c3f89",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 431.700439453125,
+        "ms": 968.607666015625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "f08d4a13503cf4fd",
+        "parent": "2758759ade42fdf4",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 8,
+          "stop": "stop",
+          "input": 324,
+          "output": 147,
+          "cache_read": 1408
+        },
+        "start": 431.921142578125,
+        "ms": 968.364990234375,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "b277b0b21c8ea02b",
+        "parent": "697898c42b2c3f89",
+        "attrs": {
+          "available": [
+            "cup-500",
+            "kb-custom-01",
+            "kb-returns-01"
+          ],
+          "used": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "valid": true
+        },
+        "start": 1400.3291015625,
+        "ms": 0.2578125,
+        "error": false
+      }
+    ]
+  },
+  {
+    "i": 5,
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "message": "买3个云杉杯含刻字合计多少钱？",
+    "previous": "总预算300元",
+    "answer": "超出预算 12.00 元。云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。",
+    "status": "ok",
+    "correct": true,
+    "toolHit": true,
+    "tools": [
+      "getProductDetail",
+      "calculateCustomPrice"
+    ],
+    "ids": [
+      "cup-500",
+      "kb-custom-01"
+    ],
+    "usage": {
+      "input": 1371,
+      "output": 141,
+      "cached": 1664,
+      "cost": 0,
+      "calls": 2
+    },
+    "ms": 3282,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "f9010eaf3e140db7",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.008056640625,
+        "ms": 3281.83154296875,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "ca8f74f0a6d417fa",
+        "parent": "f9010eaf3e140db7",
+        "attrs": {
+          "messages": 1,
+          "cart_quantity": 3,
+          "cart_custom": true,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.109130859375,
+        "ms": 0.2001953125,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "63a2b81f63a4db4d",
+        "parent": "f9010eaf3e140db7",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.7529296875,
+        "ms": 0.053466796875,
+        "error": false
+      },
+      {
+        "name": "context.product",
+        "id": "acf05159bddc66e5",
+        "parent": "f9010eaf3e140db7",
+        "attrs": {},
+        "start": 1.83642578125,
+        "ms": 1.053955078125,
+        "error": false
+      },
+      {
+        "name": "tool.getProductDetail",
+        "id": "ff328bdc23ef7ec2",
+        "parent": "acf05159bddc66e5",
+        "attrs": {
+          "forced": true
+        },
+        "start": 1.88330078125,
+        "ms": 0.9990234375,
+        "error": false
+      },
+      {
+        "name": "contract.getProductDetail",
+        "id": "b8e2ecc8527aef92",
+        "parent": "ff328bdc23ef7ec2",
+        "attrs": {
+          "version": 1
+        },
+        "start": 2.75830078125,
+        "ms": 0.110107421875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "9413acfd9c9de0b5",
+        "parent": "f9010eaf3e140db7",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 2.96533203125,
+        "ms": 1286.869384765625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "1256643573d4dbfa",
+        "parent": "9413acfd9c9de0b5",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 5,
+          "stop": "toolUse",
+          "input": 1201,
+          "output": 62,
+          "cache_read": 256
+        },
+        "start": 3.116943359375,
+        "ms": 1284.627685546875,
+        "error": false
+      },
+      {
+        "name": "tool.calculateCustomPrice",
+        "id": "ff1fe53e6fdd6106",
+        "parent": "9413acfd9c9de0b5",
+        "attrs": {
+          "call_id": "call_00_1XSUCTpv5u8AbtPDuzQg6183",
+          "executed": true
+        },
+        "start": 1287.798828125,
+        "ms": 1.993896484375,
+        "error": false
+      },
+      {
+        "name": "contract.calculateCustomPrice",
+        "id": "a0a14c603f8089e1",
+        "parent": "ff1fe53e6fdd6106",
+        "attrs": {
+          "version": 2
+        },
+        "start": 1288.738525390625,
+        "ms": 1.024658203125,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "f5964b6a4677c0e7",
+        "parent": "ff1fe53e6fdd6106",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-custom-01"
+          ],
+          "scores": [
+            0.16228
+          ],
+          "lexical": 1,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1288.891845703125,
+        "ms": 0.7607421875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "15794f4d2681d0eb",
+        "parent": "f9010eaf3e140db7",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 1289.8466796875,
+        "ms": 1991.830322265625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "9c05035f3447291d",
+        "parent": "15794f4d2681d0eb",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 7,
+          "stop": "stop",
+          "input": 170,
+          "output": 79,
+          "cache_read": 1408
+        },
+        "start": 1290.232421875,
+        "ms": 1991.421875,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "c4acdaa856f3fe6d",
+        "parent": "f9010eaf3e140db7",
+        "attrs": {
+          "available": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "used": [
+            "cup-500",
+            "kb-custom-01"
+          ],
+          "valid": true
+        },
+        "start": 3281.696044921875,
+        "ms": 0.12841796875,
+        "error": false
+      }
+    ]
+  }
+]

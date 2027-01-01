@@ -1,0 +1,1270 @@
+{
+  "metrics": [
+    {
+      "name": "BM25",
+      "n": 18,
+      "hit": 15,
+      "mrr": 0.7222222222222222,
+      "ms": 0.37112777777775185
+    },
+    {
+      "name": "BGE",
+      "n": 18,
+      "hit": 17,
+      "mrr": 0.9074074074074073,
+      "ms": 10.392927777777812
+    },
+    {
+      "name": "RRF",
+      "n": 18,
+      "hit": 18,
+      "mrr": 0.9444444444444444,
+      "ms": 4.826633333333373
+    },
+    {
+      "name": "Boost",
+      "n": 18,
+      "hit": 18,
+      "mrr": 0.9444444444444444,
+      "ms": 4.36064444444441
+    },
+    {
+      "name": "Rewrite",
+      "n": 18,
+      "hit": 18,
+      "mrr": 1,
+      "ms": 4.906088888888866
+    }
+  ],
+  "rows": [
+    {
+      "name": "BM25",
+      "q": "往西藏寄要额外出邮费吗",
+      "history": "",
+      "target": "shipping",
+      "encoder": "none",
+      "ids": [
+        "kb-gift-01",
+        "kb-shipping-01"
+      ],
+      "rank": 2,
+      "ms": 1.9127000000003136
+    },
+    {
+      "name": "BM25",
+      "q": "付款以后什么时候发货",
+      "history": "",
+      "target": "shipping",
+      "encoder": "none",
+      "ids": [
+        "kb-stock-01",
+        "kb-shipping-01",
+        "kb-payment-01"
+      ],
+      "rank": 2,
+      "ms": 0.39859999999998763
+    },
+    {
+      "name": "BM25",
+      "q": "吊牌已经摘了还能无理由退货吗",
+      "history": "",
+      "target": "returns",
+      "encoder": "none",
+      "ids": [
+        "kb-returns-01",
+        "kb-custom-01"
+      ],
+      "rank": 1,
+      "ms": 0.37570000000005166
+    },
+    {
+      "name": "BM25",
+      "q": "质量有问题换货来回邮费怎么算",
+      "history": "",
+      "target": "returns",
+      "encoder": "none",
+      "ids": [
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 0.33080000000018117
+    },
+    {
+      "name": "BM25",
+      "q": "耳机淋湿了还能修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "none",
+      "ids": [],
+      "rank": 0,
+      "ms": 0.3324000000002343
+    },
+    {
+      "name": "BM25",
+      "q": "私自拆过还能保修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "none",
+      "ids": [
+        "kb-warranty-01"
+      ],
+      "rank": 1,
+      "ms": 0.2645999999999731
+    },
+    {
+      "name": "BM25",
+      "q": "可以印上名字吗",
+      "history": "",
+      "target": "custom",
+      "encoder": "none",
+      "ids": [],
+      "rank": 0,
+      "ms": 0.33730000000014115
+    },
+    {
+      "name": "BM25",
+      "q": "那我还能无理由退吗",
+      "history": "想在杯子上刻字",
+      "target": "custom",
+      "encoder": "none",
+      "ids": [
+        "kb-returns-01",
+        "kb-custom-01"
+      ],
+      "rank": 2,
+      "ms": 0.3488000000002103
+    },
+    {
+      "name": "BM25",
+      "q": "开票后多久发到邮箱",
+      "history": "",
+      "target": "invoice",
+      "encoder": "none",
+      "ids": [
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 0.4426999999996042
+    },
+    {
+      "name": "BM25",
+      "q": "电子发票要提供税号吗",
+      "history": "",
+      "target": "invoice",
+      "encoder": "none",
+      "ids": [
+        "kb-invoice-01",
+        "kb-warranty-01"
+      ],
+      "rank": 1,
+      "ms": 0.3110999999998967
+    },
+    {
+      "name": "BM25",
+      "q": "可以收货时给钱吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "none",
+      "ids": [],
+      "rank": 0,
+      "ms": 0.22339999999985594
+    },
+    {
+      "name": "BM25",
+      "q": "能刷银行卡支付吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "none",
+      "ids": [
+        "kb-payment-01"
+      ],
+      "rank": 1,
+      "ms": 0.1856999999999971
+    },
+    {
+      "name": "BM25",
+      "q": "售罄后多久能再买到",
+      "history": "",
+      "target": "stock",
+      "encoder": "none",
+      "ids": [
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 0.17810000000008586
+    },
+    {
+      "name": "BM25",
+      "q": "缺货可以先下单吗",
+      "history": "",
+      "target": "stock",
+      "encoder": "none",
+      "ids": [
+        "kb-stock-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 0.1736999999998261
+    },
+    {
+      "name": "BM25",
+      "q": "有赠品吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "none",
+      "ids": [
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 0.14679999999998472
+    },
+    {
+      "name": "BM25",
+      "q": "客服能给我打折吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "none",
+      "ids": [
+        "kb-service-01",
+        "kb-gift-01",
+        "kb-invoice-01"
+      ],
+      "rank": 2,
+      "ms": 0.165599999999813
+    },
+    {
+      "name": "BM25",
+      "q": "周六有人回复留言吗",
+      "history": "",
+      "target": "service",
+      "encoder": "none",
+      "ids": [
+        "kb-service-01"
+      ],
+      "rank": 1,
+      "ms": 0.29589999999961947
+    },
+    {
+      "name": "BM25",
+      "q": "在线客服几点下班",
+      "history": "",
+      "target": "service",
+      "encoder": "none",
+      "ids": [
+        "kb-service-01",
+        "kb-gift-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 0.2563999999997577
+    },
+    {
+      "name": "BGE",
+      "q": "往西藏寄要额外出邮费吗",
+      "history": "",
+      "target": "shipping",
+      "encoder": "embedding",
+      "ids": [
+        "kb-shipping-01",
+        "kb-invoice-01",
+        "kb-payment-01"
+      ],
+      "rank": 1,
+      "ms": 100.82849999999962
+    },
+    {
+      "name": "BGE",
+      "q": "付款以后什么时候发货",
+      "history": "",
+      "target": "shipping",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-payment-01",
+        "kb-shipping-01"
+      ],
+      "rank": 3,
+      "ms": 7.096099999999751
+    },
+    {
+      "name": "BGE",
+      "q": "吊牌已经摘了还能无理由退货吗",
+      "history": "",
+      "target": "returns",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-stock-01",
+        "kb-warranty-01"
+      ],
+      "rank": 1,
+      "ms": 5.579999999999927
+    },
+    {
+      "name": "BGE",
+      "q": "质量有问题换货来回邮费怎么算",
+      "history": "",
+      "target": "returns",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-gift-01",
+        "kb-warranty-01"
+      ],
+      "rank": 1,
+      "ms": 5.650499999999738
+    },
+    {
+      "name": "BGE",
+      "q": "耳机淋湿了还能修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "embedding",
+      "ids": [
+        "kb-warranty-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 5.601599999999962
+    },
+    {
+      "name": "BGE",
+      "q": "私自拆过还能保修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "embedding",
+      "ids": [
+        "kb-warranty-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 5.814800000000105
+    },
+    {
+      "name": "BGE",
+      "q": "可以印上名字吗",
+      "history": "",
+      "target": "custom",
+      "encoder": "embedding",
+      "ids": [
+        "kb-custom-01",
+        "kb-payment-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 5.510599999999613
+    },
+    {
+      "name": "BGE",
+      "q": "那我还能无理由退吗",
+      "history": "想在杯子上刻字",
+      "target": "custom",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-payment-01",
+        "kb-invoice-01"
+      ],
+      "rank": 0,
+      "ms": 5.26509999999962
+    },
+    {
+      "name": "BGE",
+      "q": "开票后多久发到邮箱",
+      "history": "",
+      "target": "invoice",
+      "encoder": "embedding",
+      "ids": [
+        "kb-invoice-01",
+        "kb-shipping-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 5.661800000000767
+    },
+    {
+      "name": "BGE",
+      "q": "电子发票要提供税号吗",
+      "history": "",
+      "target": "invoice",
+      "encoder": "embedding",
+      "ids": [
+        "kb-invoice-01",
+        "kb-shipping-01",
+        "kb-payment-01"
+      ],
+      "rank": 1,
+      "ms": 5.4378999999999
+    },
+    {
+      "name": "BGE",
+      "q": "可以收货时给钱吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "embedding",
+      "ids": [
+        "kb-payment-01",
+        "kb-shipping-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.760200000000623
+    },
+    {
+      "name": "BGE",
+      "q": "能刷银行卡支付吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "embedding",
+      "ids": [
+        "kb-payment-01",
+        "kb-invoice-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 4.505000000000109
+    },
+    {
+      "name": "BGE",
+      "q": "售罄后多久能再买到",
+      "history": "",
+      "target": "stock",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-returns-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 4.591800000000148
+    },
+    {
+      "name": "BGE",
+      "q": "缺货可以先下单吗",
+      "history": "",
+      "target": "stock",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-returns-01",
+        "kb-payment-01"
+      ],
+      "rank": 1,
+      "ms": 4.472099999999955
+    },
+    {
+      "name": "BGE",
+      "q": "有赠品吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "embedding",
+      "ids": [
+        "kb-gift-01",
+        "kb-stock-01",
+        "kb-payment-01"
+      ],
+      "rank": 1,
+      "ms": 3.728299999999763
+    },
+    {
+      "name": "BGE",
+      "q": "客服能给我打折吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "embedding",
+      "ids": [
+        "kb-gift-01",
+        "kb-service-01",
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 4.330400000000736
+    },
+    {
+      "name": "BGE",
+      "q": "周六有人回复留言吗",
+      "history": "",
+      "target": "service",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-gift-01",
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 4.119400000000496
+    },
+    {
+      "name": "BGE",
+      "q": "在线客服几点下班",
+      "history": "",
+      "target": "service",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-shipping-01",
+        "kb-custom-01"
+      ],
+      "rank": 1,
+      "ms": 4.1185999999997875
+    },
+    {
+      "name": "RRF",
+      "q": "往西藏寄要额外出邮费吗",
+      "history": "",
+      "target": "shipping",
+      "encoder": "embedding",
+      "ids": [
+        "kb-shipping-01",
+        "kb-gift-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.74160000000029
+    },
+    {
+      "name": "RRF",
+      "q": "付款以后什么时候发货",
+      "history": "",
+      "target": "shipping",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-shipping-01",
+        "kb-payment-01"
+      ],
+      "rank": 2,
+      "ms": 4.307999999999993
+    },
+    {
+      "name": "RRF",
+      "q": "吊牌已经摘了还能无理由退货吗",
+      "history": "",
+      "target": "returns",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-custom-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.909800000000359
+    },
+    {
+      "name": "RRF",
+      "q": "质量有问题换货来回邮费怎么算",
+      "history": "",
+      "target": "returns",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-gift-01",
+        "kb-warranty-01"
+      ],
+      "rank": 1,
+      "ms": 4.776299999999537
+    },
+    {
+      "name": "RRF",
+      "q": "耳机淋湿了还能修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "embedding",
+      "ids": [
+        "kb-warranty-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.32510000000002
+    },
+    {
+      "name": "RRF",
+      "q": "私自拆过还能保修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "embedding",
+      "ids": [
+        "kb-warranty-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.641200000000026
+    },
+    {
+      "name": "RRF",
+      "q": "可以印上名字吗",
+      "history": "",
+      "target": "custom",
+      "encoder": "embedding",
+      "ids": [
+        "kb-custom-01",
+        "kb-payment-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.366399999999885
+    },
+    {
+      "name": "RRF",
+      "q": "那我还能无理由退吗",
+      "history": "想在杯子上刻字",
+      "target": "custom",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-custom-01",
+        "kb-payment-01"
+      ],
+      "rank": 2,
+      "ms": 4.498499999999694
+    },
+    {
+      "name": "RRF",
+      "q": "开票后多久发到邮箱",
+      "history": "",
+      "target": "invoice",
+      "encoder": "embedding",
+      "ids": [
+        "kb-invoice-01",
+        "kb-shipping-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.40059999999994
+    },
+    {
+      "name": "RRF",
+      "q": "电子发票要提供税号吗",
+      "history": "",
+      "target": "invoice",
+      "encoder": "embedding",
+      "ids": [
+        "kb-invoice-01",
+        "kb-warranty-01",
+        "kb-shipping-01"
+      ],
+      "rank": 1,
+      "ms": 4.831600000000435
+    },
+    {
+      "name": "RRF",
+      "q": "可以收货时给钱吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "embedding",
+      "ids": [
+        "kb-payment-01",
+        "kb-shipping-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.785200000000259
+    },
+    {
+      "name": "RRF",
+      "q": "能刷银行卡支付吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "embedding",
+      "ids": [
+        "kb-payment-01",
+        "kb-invoice-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 5.248199999999997
+    },
+    {
+      "name": "RRF",
+      "q": "售罄后多久能再买到",
+      "history": "",
+      "target": "stock",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-returns-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 5.359999999999673
+    },
+    {
+      "name": "RRF",
+      "q": "缺货可以先下单吗",
+      "history": "",
+      "target": "stock",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-invoice-01",
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 5.957400000000234
+    },
+    {
+      "name": "RRF",
+      "q": "有赠品吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "embedding",
+      "ids": [
+        "kb-gift-01",
+        "kb-stock-01",
+        "kb-payment-01"
+      ],
+      "rank": 1,
+      "ms": 5.783600000000661
+    },
+    {
+      "name": "RRF",
+      "q": "客服能给我打折吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "embedding",
+      "ids": [
+        "kb-gift-01",
+        "kb-service-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 5.29529999999977
+    },
+    {
+      "name": "RRF",
+      "q": "周六有人回复留言吗",
+      "history": "",
+      "target": "service",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-gift-01",
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 4.478399999999965
+    },
+    {
+      "name": "RRF",
+      "q": "在线客服几点下班",
+      "history": "",
+      "target": "service",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-custom-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.172199999999975
+    },
+    {
+      "name": "Boost",
+      "q": "往西藏寄要额外出邮费吗",
+      "history": "",
+      "target": "shipping",
+      "encoder": "embedding",
+      "ids": [
+        "kb-shipping-01",
+        "kb-gift-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.486300000000483
+    },
+    {
+      "name": "Boost",
+      "q": "付款以后什么时候发货",
+      "history": "",
+      "target": "shipping",
+      "encoder": "embedding",
+      "ids": [
+        "kb-shipping-01",
+        "kb-payment-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.375099999999293
+    },
+    {
+      "name": "Boost",
+      "q": "吊牌已经摘了还能无理由退货吗",
+      "history": "",
+      "target": "returns",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-custom-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.823199999999815
+    },
+    {
+      "name": "Boost",
+      "q": "质量有问题换货来回邮费怎么算",
+      "history": "",
+      "target": "returns",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-gift-01",
+        "kb-warranty-01"
+      ],
+      "rank": 1,
+      "ms": 4.448199999999815
+    },
+    {
+      "name": "Boost",
+      "q": "耳机淋湿了还能修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "embedding",
+      "ids": [
+        "kb-warranty-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.0003999999999
+    },
+    {
+      "name": "Boost",
+      "q": "私自拆过还能保修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "embedding",
+      "ids": [
+        "kb-warranty-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.0604000000003
+    },
+    {
+      "name": "Boost",
+      "q": "可以印上名字吗",
+      "history": "",
+      "target": "custom",
+      "encoder": "embedding",
+      "ids": [
+        "kb-custom-01",
+        "kb-payment-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.130699999999706
+    },
+    {
+      "name": "Boost",
+      "q": "那我还能无理由退吗",
+      "history": "想在杯子上刻字",
+      "target": "custom",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-custom-01",
+        "kb-payment-01"
+      ],
+      "rank": 2,
+      "ms": 4.221000000000458
+    },
+    {
+      "name": "Boost",
+      "q": "开票后多久发到邮箱",
+      "history": "",
+      "target": "invoice",
+      "encoder": "embedding",
+      "ids": [
+        "kb-invoice-01",
+        "kb-shipping-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.409599999999955
+    },
+    {
+      "name": "Boost",
+      "q": "电子发票要提供税号吗",
+      "history": "",
+      "target": "invoice",
+      "encoder": "embedding",
+      "ids": [
+        "kb-invoice-01",
+        "kb-warranty-01",
+        "kb-shipping-01"
+      ],
+      "rank": 1,
+      "ms": 4.308700000000499
+    },
+    {
+      "name": "Boost",
+      "q": "可以收货时给钱吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "embedding",
+      "ids": [
+        "kb-payment-01",
+        "kb-shipping-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.215400000000045
+    },
+    {
+      "name": "Boost",
+      "q": "能刷银行卡支付吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "embedding",
+      "ids": [
+        "kb-payment-01",
+        "kb-invoice-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 4.102700000000368
+    },
+    {
+      "name": "Boost",
+      "q": "售罄后多久能再买到",
+      "history": "",
+      "target": "stock",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-returns-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 4.924699999999575
+    },
+    {
+      "name": "Boost",
+      "q": "缺货可以先下单吗",
+      "history": "",
+      "target": "stock",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-invoice-01",
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 4.256000000000313
+    },
+    {
+      "name": "Boost",
+      "q": "有赠品吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "embedding",
+      "ids": [
+        "kb-gift-01",
+        "kb-stock-01",
+        "kb-payment-01"
+      ],
+      "rank": 1,
+      "ms": 4.089399999999841
+    },
+    {
+      "name": "Boost",
+      "q": "客服能给我打折吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-gift-01",
+        "kb-invoice-01"
+      ],
+      "rank": 2,
+      "ms": 4.634500000000116
+    },
+    {
+      "name": "Boost",
+      "q": "周六有人回复留言吗",
+      "history": "",
+      "target": "service",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-gift-01",
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 4.67909999999938
+    },
+    {
+      "name": "Boost",
+      "q": "在线客服几点下班",
+      "history": "",
+      "target": "service",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-invoice-01",
+        "kb-custom-01"
+      ],
+      "rank": 1,
+      "ms": 4.326199999999517
+    },
+    {
+      "name": "Rewrite",
+      "q": "往西藏寄要额外出邮费吗",
+      "history": "",
+      "target": "shipping",
+      "encoder": "embedding",
+      "ids": [
+        "kb-shipping-01",
+        "kb-returns-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 4.927499999999782
+    },
+    {
+      "name": "Rewrite",
+      "q": "付款以后什么时候发货",
+      "history": "",
+      "target": "shipping",
+      "encoder": "embedding",
+      "ids": [
+        "kb-shipping-01",
+        "kb-payment-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 5.269000000000233
+    },
+    {
+      "name": "Rewrite",
+      "q": "吊牌已经摘了还能无理由退货吗",
+      "history": "",
+      "target": "returns",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-custom-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.9780000000000655
+    },
+    {
+      "name": "Rewrite",
+      "q": "质量有问题换货来回邮费怎么算",
+      "history": "",
+      "target": "returns",
+      "encoder": "embedding",
+      "ids": [
+        "kb-returns-01",
+        "kb-shipping-01",
+        "kb-warranty-01"
+      ],
+      "rank": 1,
+      "ms": 5.432700000000295
+    },
+    {
+      "name": "Rewrite",
+      "q": "耳机淋湿了还能修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "embedding",
+      "ids": [
+        "kb-warranty-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 5.312099999999191
+    },
+    {
+      "name": "Rewrite",
+      "q": "私自拆过还能保修吗",
+      "history": "",
+      "target": "warranty",
+      "encoder": "embedding",
+      "ids": [
+        "kb-warranty-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 4.535700000000361
+    },
+    {
+      "name": "Rewrite",
+      "q": "可以印上名字吗",
+      "history": "",
+      "target": "custom",
+      "encoder": "embedding",
+      "ids": [
+        "kb-custom-01",
+        "kb-gift-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 5.091900000000351
+    },
+    {
+      "name": "Rewrite",
+      "q": "那我还能无理由退吗",
+      "history": "想在杯子上刻字",
+      "target": "custom",
+      "encoder": "embedding",
+      "ids": [
+        "kb-custom-01",
+        "kb-returns-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 5.134299999999712
+    },
+    {
+      "name": "Rewrite",
+      "q": "开票后多久发到邮箱",
+      "history": "",
+      "target": "invoice",
+      "encoder": "embedding",
+      "ids": [
+        "kb-invoice-01",
+        "kb-shipping-01",
+        "kb-stock-01"
+      ],
+      "rank": 1,
+      "ms": 6.137200000000121
+    },
+    {
+      "name": "Rewrite",
+      "q": "电子发票要提供税号吗",
+      "history": "",
+      "target": "invoice",
+      "encoder": "embedding",
+      "ids": [
+        "kb-invoice-01",
+        "kb-warranty-01",
+        "kb-shipping-01"
+      ],
+      "rank": 1,
+      "ms": 4.380400000000009
+    },
+    {
+      "name": "Rewrite",
+      "q": "可以收货时给钱吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "embedding",
+      "ids": [
+        "kb-payment-01",
+        "kb-shipping-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 4.556700000000092
+    },
+    {
+      "name": "Rewrite",
+      "q": "能刷银行卡支付吗",
+      "history": "",
+      "target": "payment",
+      "encoder": "embedding",
+      "ids": [
+        "kb-payment-01",
+        "kb-invoice-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 4.180599999999686
+    },
+    {
+      "name": "Rewrite",
+      "q": "售罄后多久能再买到",
+      "history": "",
+      "target": "stock",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-returns-01",
+        "kb-gift-01"
+      ],
+      "rank": 1,
+      "ms": 4.958100000000741
+    },
+    {
+      "name": "Rewrite",
+      "q": "缺货可以先下单吗",
+      "history": "",
+      "target": "stock",
+      "encoder": "embedding",
+      "ids": [
+        "kb-stock-01",
+        "kb-invoice-01",
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 4.580500000000029
+    },
+    {
+      "name": "Rewrite",
+      "q": "有赠品吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "embedding",
+      "ids": [
+        "kb-gift-01",
+        "kb-stock-01",
+        "kb-payment-01"
+      ],
+      "rank": 1,
+      "ms": 3.9335999999993874
+    },
+    {
+      "name": "Rewrite",
+      "q": "客服能给我打折吗",
+      "history": "",
+      "target": "gift",
+      "encoder": "embedding",
+      "ids": [
+        "kb-gift-01",
+        "kb-service-01",
+        "kb-invoice-01"
+      ],
+      "rank": 1,
+      "ms": 5.255799999999908
+    },
+    {
+      "name": "Rewrite",
+      "q": "周六有人回复留言吗",
+      "history": "",
+      "target": "service",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-gift-01",
+        "kb-returns-01"
+      ],
+      "rank": 1,
+      "ms": 4.87079999999969
+    },
+    {
+      "name": "Rewrite",
+      "q": "在线客服几点下班",
+      "history": "",
+      "target": "service",
+      "encoder": "embedding",
+      "ids": [
+        "kb-service-01",
+        "kb-invoice-01",
+        "kb-custom-01"
+      ],
+      "rank": 1,
+      "ms": 4.774699999999939
+    }
+  ]
+}

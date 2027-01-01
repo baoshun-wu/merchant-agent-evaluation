@@ -1,0 +1,21 @@
+# 只启动可选的共享存储。口令从当前环境读取，不要提交凭据。
+services:
+  pgvector:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: merchant
+      POSTGRES_DB: agent
+      POSTGRES_PASSWORD: ${SHOP_PG_PASSWORD:?set SHOP_PG_PASSWORD}
+    ports: ["127.0.0.1:15432:5432"]
+    volumes:
+      - vectors:/var/lib/postgresql/data
+      - ./agent-vector.sql:/docker-entrypoint-initdb.d/agent-vector.sql:ro
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes","--requirepass","${SHOP_REDIS_PASSWORD:?set SHOP_REDIS_PASSWORD}"]
+    ports: ["127.0.0.1:16379:6379"]
+    volumes:
+      - sessions:/data
+volumes:
+  sessions:
+  vectors:

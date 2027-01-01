@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--c-primary);
+  text-decoration: none;
+}
+
+::selection {
+  color: var(--c-text);
+  background: var(--c-accent-soft);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* 通用金额样式：深陶土红，只做文字，不做色块 */
+.price {
+  color: var(--c-price);
+  font-weight: 600;
+}
+
+/* ---------------- 购买类按钮（全站唯一允许的实心暖色） ----------------
+ * 加购 = 深琥珀，结算/支付 = 陶土红，
+ * 两者同属暖色家族、明度递进，构成「离下单还有多远」的进度感。
+ * 自定义选择器权重高于 .el-button--primary，无需 !important。
+ */
+.btn-cart,
+.btn-cart.el-button {
+  color: #fff;
+  background: var(--c-cart);
+  border-color: var(--c-cart);
+}
+
+.btn-cart:hover,
+.btn-cart.el-button:hover,
+.btn-cart.el-button:focus {
+  color: #fff;
+  background: var(--c-cart-hover);
+  border-color: var(--c-cart-hover);
+}
+
+.btn-checkout,
+.btn-checkout.el-button {
+  color: #fff;
+  background: var(--c-checkout);
+  border-color: var(--c-checkout);
+}
+
+.btn-checkout:hover,
+.btn-checkout.el-button:hover,
+.btn-checkout.el-button:focus {
+  color: #fff;
+  background: var(--c-accent-hover);
+  border-color: var(--c-accent-hover);
+}
+
+/* 危险操作：白底 + 铁红细边 + 红字，绝不实心（避免与购买按钮撞色） */
+.btn-danger-ghost,
+.btn-danger-ghost.el-button {
+  color: var(--c-danger);
+  background: var(--c-surface);
+  border-color: var(--c-danger-soft);
+}
+
+.btn-danger-ghost:hover,
+.btn-danger-ghost.el-button:hover {
+  color: #fff;
+  background: var(--c-danger);
+  border-color: var(--c-danger);
+}
+
+
+/* 通用页面标题 */
+.page-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-4);
+  padding: var(--sp-8) var(--sp-4);
+  color: var(--c-text-sub);
+  text-align: center;
+}
+
+.empty-state__icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+/* 移动端断点：窄屏收紧内边距 */
+@media (max-width: 767px) {
+  .page-title {
+    font-size: var(--fs-lg);
+  }
+}

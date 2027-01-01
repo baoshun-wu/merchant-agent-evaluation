@@ -1,0 +1,1049 @@
+[
+  {
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "region": "新疆",
+    "message": "寄往新疆要补多少运费？",
+    "correct": true,
+    "answer": "寄往新疆需要补运费 10 元；其他地区默认全国包邮。付款后 48 小时内发货，节假日顺延，一般 3-5 天送达。",
+    "ids": [
+      "kb-shipping-01"
+    ],
+    "status": "ok",
+    "ms": 2434.144287109375,
+    "usage": {
+      "input": 450,
+      "output": 104,
+      "cached": 2432,
+      "cost": 0,
+      "calls": 2
+    },
+    "corrected": false,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "c9f636a863701aa2",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.2158203125,
+        "ms": 2434.144287109375,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "c374881ba866ff3b",
+        "parent": "c9f636a863701aa2",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 1.397216796875,
+        "ms": 0.79296875,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "59c4126541326d61",
+        "parent": "c9f636a863701aa2",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 6.281982421875,
+        "ms": 0.089111328125,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "8962cd23623dc954",
+        "parent": "c9f636a863701aa2",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 7.125,
+        "ms": 1407.331298828125,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "2ef28b8b77e46e76",
+        "parent": "8962cd23623dc954",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 3,
+          "stop": "toolUse",
+          "input": 156,
+          "output": 51,
+          "cache_read": 1152
+        },
+        "start": 8.205078125,
+        "ms": 1398.359130859375,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "9ef1a7af9c449478",
+        "parent": "8962cd23623dc954",
+        "attrs": {
+          "call_id": "call_00_dTel5WtLoMB2soNkM7k72517",
+          "executed": true
+        },
+        "start": 1406.798095703125,
+        "ms": 7.539794921875,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "1f14c43b615b09c4",
+        "parent": "9ef1a7af9c449478",
+        "attrs": {
+          "version": 1,
+          "product": "",
+          "quantity": 0
+        },
+        "start": 1410.9970703125,
+        "ms": 3.175048828125,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "c1910d7f1737e96f",
+        "parent": "9ef1a7af9c449478",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": false,
+          "corpus": 9,
+          "ids": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "scores": [
+            0.06028,
+            0.04275,
+            0.01684
+          ],
+          "lexical": 3,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1411.8779296875,
+        "ms": 1.94970703125,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "258861e6b211b901",
+        "parent": "c9f636a863701aa2",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 1414.49658203125,
+        "ms": 1019.124755859375,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "52c6e38a1300d3e7",
+        "parent": "258861e6b211b901",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 5,
+          "stop": "stop",
+          "input": 294,
+          "output": 53,
+          "cache_read": 1280
+        },
+        "start": 1414.794921875,
+        "ms": 1018.792236328125,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "a99ee228b5f4f165",
+        "parent": "c9f636a863701aa2",
+        "attrs": {
+          "available": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "used": [
+            "kb-shipping-01"
+          ],
+          "valid": true
+        },
+        "start": 2433.7080078125,
+        "ms": 0.5048828125,
+        "error": false
+      }
+    ]
+  },
+  {
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "region": "新疆",
+    "message": "寄往新疆要补多少运费？",
+    "correct": true,
+    "answer": "寄往新疆需补运费 10 元。新疆属于偏远地区，需在包邮基础上补 10 元运费；西藏、内蒙古等地同样适用该规则。",
+    "ids": [
+      "kb-shipping-01"
+    ],
+    "status": "ok",
+    "ms": 2754.248046875,
+    "usage": {
+      "input": 350,
+      "output": 105,
+      "cached": 2560,
+      "cost": 0,
+      "calls": 2
+    },
+    "corrected": false,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "f5e369d34920f012",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.017578125,
+        "ms": 2754.248046875,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "3a0a950bbd207ae5",
+        "parent": "f5e369d34920f012",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.162109375,
+        "ms": 0.247802734375,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "91a6882d8c02c541",
+        "parent": "f5e369d34920f012",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.6142578125,
+        "ms": 0.03662109375,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "ea85b9ee146d56e5",
+        "parent": "f5e369d34920f012",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 1.78125,
+        "ms": 1326.54248046875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "55378757f5904d69",
+        "parent": "ea85b9ee146d56e5",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 3,
+          "stop": "toolUse",
+          "input": 37,
+          "output": 61,
+          "cache_read": 1280
+        },
+        "start": 1.9599609375,
+        "ms": 1324.410400390625,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "f773cfd739519e4e",
+        "parent": "ea85b9ee146d56e5",
+        "attrs": {
+          "call_id": "call_00_zLYUwjL56D4sE5s2sEvW7338",
+          "executed": true
+        },
+        "start": 1326.408203125,
+        "ms": 1.864501953125,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "989c76adb03dcc23",
+        "parent": "f773cfd739519e4e",
+        "attrs": {
+          "version": 1,
+          "product": "",
+          "quantity": 0
+        },
+        "start": 1327.044921875,
+        "ms": 1.156982421875,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "ce921fcc224048b9",
+        "parent": "f773cfd739519e4e",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": false,
+          "corpus": 9,
+          "ids": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "scores": [
+            0.06028,
+            0.04275,
+            0.01684
+          ],
+          "lexical": 3,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1327.298095703125,
+        "ms": 0.79248046875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "ec51780174e42775",
+        "parent": "f5e369d34920f012",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 1328.332763671875,
+        "ms": 1425.693115234375,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "e804f2e11373a31f",
+        "parent": "ec51780174e42775",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 5,
+          "stop": "stop",
+          "input": 313,
+          "output": 44,
+          "cache_read": 1280
+        },
+        "start": 1328.568115234375,
+        "ms": 1425.41650390625,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "71aed441e6d74baa",
+        "parent": "f5e369d34920f012",
+        "attrs": {
+          "available": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "used": [
+            "kb-shipping-01"
+          ],
+          "valid": true
+        },
+        "start": 2754.053466796875,
+        "ms": 0.182373046875,
+        "error": false
+      }
+    ]
+  },
+  {
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "region": "西藏",
+    "message": "快递到西藏会收多少附加费？",
+    "correct": true,
+    "answer": "付款后 48 小时内发货，节假日顺延。默认使用中通或圆通快递，全国包邮；新疆、西藏、内蒙古等偏远地区需补运费 10 元。一般 3-5 天送达。",
+    "ids": [
+      "kb-shipping-01"
+    ],
+    "status": "ok",
+    "ms": 1111.9853515625,
+    "usage": {
+      "input": 449,
+      "output": 107,
+      "cached": 2432,
+      "cost": 0,
+      "calls": 2
+    },
+    "corrected": true,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "33da3f49162e7f86",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.018310546875,
+        "ms": 1111.9853515625,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "cdd5b4f12aa7fceb",
+        "parent": "33da3f49162e7f86",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.130126953125,
+        "ms": 0.107666015625,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "6a05ff05aa423187",
+        "parent": "33da3f49162e7f86",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.409423828125,
+        "ms": 0.060302734375,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "54abc1298aad64e8",
+        "parent": "33da3f49162e7f86",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 1.59814453125,
+        "ms": 561.94287109375,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "b1d59adf2c61822e",
+        "parent": "54abc1298aad64e8",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 3,
+          "stop": "toolUse",
+          "input": 157,
+          "output": 48,
+          "cache_read": 1152
+        },
+        "start": 1.77392578125,
+        "ms": 560.22314453125,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "bfcde9e68644d4b2",
+        "parent": "54abc1298aad64e8",
+        "attrs": {
+          "call_id": "call_00_h7xK1E5TDnphyUk2hzn12801",
+          "executed": true
+        },
+        "start": 562.037353515625,
+        "ms": 1.47119140625,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "3df048083c0a370f",
+        "parent": "bfcde9e68644d4b2",
+        "attrs": {
+          "version": 1,
+          "product": "",
+          "quantity": 0
+        },
+        "start": 562.642578125,
+        "ms": 0.813232421875,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "d1775ba1c9b96a49",
+        "parent": "bfcde9e68644d4b2",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": false,
+          "corpus": 9,
+          "ids": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "scores": [
+            0.07184,
+            0.02891,
+            0.01684
+          ],
+          "lexical": 3,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 562.79638671875,
+        "ms": 0.605224609375,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "c229ebb511e45e34",
+        "parent": "33da3f49162e7f86",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 563.54833984375,
+        "ms": 548.228759765625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "6b598371e0ce1534",
+        "parent": "c229ebb511e45e34",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 5,
+          "stop": "stop",
+          "input": 292,
+          "output": 59,
+          "cache_read": 1280
+        },
+        "start": 563.759521484375,
+        "ms": 547.980712890625,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "4a2f92f018c27100",
+        "parent": "33da3f49162e7f86",
+        "attrs": {
+          "available": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "used": [
+            "kb-shipping-01"
+          ],
+          "valid": true
+        },
+        "start": 1111.81005859375,
+        "ms": 0.173583984375,
+        "error": false
+      }
+    ]
+  },
+  {
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "region": "西藏",
+    "message": "快递到西藏会收多少附加费？",
+    "correct": false,
+    "answer": "抱歉，关于到西藏的快递附加费，我这边没有查到相关政策依据。建议您联系人工客服确认具体收费标准。",
+    "ids": [],
+    "status": "ok",
+    "ms": 1020.06884765625,
+    "usage": {
+      "input": 38,
+      "output": 26,
+      "cached": 1280,
+      "cost": 0,
+      "calls": 1
+    },
+    "corrected": false,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "aa7095f1538229c2",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.018310546875,
+        "ms": 1020.06884765625,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "4fb613872f895099",
+        "parent": "aa7095f1538229c2",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.119873046875,
+        "ms": 0.116455078125,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "6686da0d408eb213",
+        "parent": "aa7095f1538229c2",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.134765625,
+        "ms": 0.03515625,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "40ed9acdd0e019a1",
+        "parent": "aa7095f1538229c2",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 1.299072265625,
+        "ms": 1018.6025390625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "2bf68f77f30a9a10",
+        "parent": "40ed9acdd0e019a1",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 3,
+          "stop": "stop",
+          "input": 38,
+          "output": 26,
+          "cache_read": 1280
+        },
+        "start": 1.462890625,
+        "ms": 1018.402099609375,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "3cde006baa6486d9",
+        "parent": "aa7095f1538229c2",
+        "attrs": {
+          "available": [],
+          "used": [],
+          "valid": true
+        },
+        "start": 1019.92626953125,
+        "ms": 0.138671875,
+        "error": false
+      }
+    ]
+  },
+  {
+    "model": "deepseek-flash",
+    "actual": "deepseek-flash",
+    "region": "内蒙古",
+    "message": "内蒙古寄快递包邮吗？",
+    "correct": true,
+    "answer": "发往内蒙古不包邮，需另补运费10元。\n\n说明：本店全国包邮，但新疆、西藏、内蒙古等偏远地区需补运费10元。付款后48小时内发货，节假日顺延，默认中通或圆通，一般3-5天送达。",
+    "ids": [
+      "kb-shipping-01"
+    ],
+    "status": "ok",
+    "ms": 1145.928466796875,
+    "usage": {
+      "input": 442,
+      "output": 120,
+      "cached": 2432,
+      "cost": 0,
+      "calls": 2
+    },
+    "corrected": false,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "34a7d7442447f175",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-flash"
+        },
+        "start": 0.01806640625,
+        "ms": 1145.928466796875,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "1470c0d5626a7018",
+        "parent": "34a7d7442447f175",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.165283203125,
+        "ms": 0.10595703125,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "8b991ffb99adf8e0",
+        "parent": "34a7d7442447f175",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.1318359375,
+        "ms": 0.0361328125,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "86b66f290f2cee20",
+        "parent": "34a7d7442447f175",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 1.28369140625,
+        "ms": 558.035888671875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "d5b1deb822bf73f0",
+        "parent": "86b66f290f2cee20",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 3,
+          "stop": "toolUse",
+          "input": 155,
+          "output": 45,
+          "cache_read": 1152
+        },
+        "start": 1.4375,
+        "ms": 556.638671875,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "c23d6e0fa8fe211b",
+        "parent": "86b66f290f2cee20",
+        "attrs": {
+          "call_id": "call_00_e1afSQbHJoIrsMS7RjUz5473",
+          "executed": true
+        },
+        "start": 558.109130859375,
+        "ms": 1.176513671875,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "e514cb1ff4443773",
+        "parent": "c23d6e0fa8fe211b",
+        "attrs": {
+          "version": 1,
+          "product": "",
+          "quantity": 0
+        },
+        "start": 558.548828125,
+        "ms": 0.704833984375,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "5447468a64703b88",
+        "parent": "c23d6e0fa8fe211b",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "scores": [
+            0.06028,
+            0.02662,
+            0.01684
+          ],
+          "lexical": 3,
+          "vector": 1,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 558.669677734375,
+        "ms": 0.541748046875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "0f208a7ec7c1b759",
+        "parent": "34a7d7442447f175",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 559.327392578125,
+        "ms": 586.45654296875,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "f963ea63197daa4f",
+        "parent": "0f208a7ec7c1b759",
+        "attrs": {
+          "model": "deepseek-flash",
+          "messages": 5,
+          "stop": "stop",
+          "input": 287,
+          "output": 75,
+          "cache_read": 1280
+        },
+        "start": 559.537353515625,
+        "ms": 586.220703125,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "fbabf1097bb7a9ba",
+        "parent": "34a7d7442447f175",
+        "attrs": {
+          "available": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "used": [
+            "kb-shipping-01"
+          ],
+          "valid": true
+        },
+        "start": 1145.8125,
+        "ms": 0.112060546875,
+        "error": false
+      }
+    ]
+  },
+  {
+    "model": "deepseek-v4-pro",
+    "actual": "deepseek-v4-pro",
+    "region": "内蒙古",
+    "message": "内蒙古寄快递包邮吗？",
+    "correct": true,
+    "answer": "不能包邮。内蒙古属于偏远地区，需补运费 10 元，默认中通或圆通，一般 3-5 天送达。",
+    "ids": [
+      "kb-shipping-01"
+    ],
+    "status": "ok",
+    "ms": 2172.67822265625,
+    "usage": {
+      "input": 348,
+      "output": 101,
+      "cached": 2560,
+      "cost": 0,
+      "calls": 2
+    },
+    "corrected": false,
+    "spans": [
+      {
+        "name": "merchant.chat",
+        "id": "e884ba36b487444f",
+        "parent": "",
+        "attrs": {
+          "mode": "live",
+          "status": "ok",
+          "model": "deepseek-v4-pro"
+        },
+        "start": 0.0205078125,
+        "ms": 2172.67822265625,
+        "error": false
+      },
+      {
+        "name": "context.load",
+        "id": "4e373cdbd26a1868",
+        "parent": "e884ba36b487444f",
+        "attrs": {
+          "messages": 0,
+          "cart_quantity": 0,
+          "cart_custom": false,
+          "summary_chars": 0,
+          "java_history_ms": 0
+        },
+        "start": 0.14599609375,
+        "ms": 0.101806640625,
+        "error": false
+      },
+      {
+        "name": "supervisor.plan",
+        "id": "c093deb9bb628353",
+        "parent": "e884ba36b487444f",
+        "attrs": {
+          "route": "consult",
+          "transport": "local",
+          "strategy": "agent"
+        },
+        "start": 1.119140625,
+        "ms": 0.0380859375,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "a7b187b8ec3dfbe1",
+        "parent": "e884ba36b487444f",
+        "attrs": {
+          "turn": 1
+        },
+        "start": 1.263671875,
+        "ms": 1297.5986328125,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "cf7ed909b2f38723",
+        "parent": "a7b187b8ec3dfbe1",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 3,
+          "stop": "toolUse",
+          "input": 36,
+          "output": 61,
+          "cache_read": 1280
+        },
+        "start": 1.453369140625,
+        "ms": 1296.12890625,
+        "error": false
+      },
+      {
+        "name": "tool.searchKnowledge",
+        "id": "8690e46108629f14",
+        "parent": "a7b187b8ec3dfbe1",
+        "attrs": {
+          "call_id": "call_00_yAk2sh4a77rPGl1hW3Qn9858",
+          "executed": true
+        },
+        "start": 1297.62353515625,
+        "ms": 1.2109375,
+        "error": false
+      },
+      {
+        "name": "contract.searchKnowledge",
+        "id": "af44ee43ac443816",
+        "parent": "8690e46108629f14",
+        "attrs": {
+          "version": 1,
+          "product": "",
+          "quantity": 0
+        },
+        "start": 1298.07470703125,
+        "ms": 0.72607421875,
+        "error": false
+      },
+      {
+        "name": "rag.retrieve",
+        "id": "fd2be7fca67c79ee",
+        "parent": "8690e46108629f14",
+        "attrs": {
+          "strategy": "agent",
+          "rewritten": true,
+          "corpus": 9,
+          "ids": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "scores": [
+            0.06028,
+            0.04504,
+            0.01684
+          ],
+          "lexical": 3,
+          "vector": 2,
+          "encoder": "hash",
+          "reranked": true
+        },
+        "start": 1298.140380859375,
+        "ms": 0.62451171875,
+        "error": false
+      },
+      {
+        "name": "pi.turn",
+        "id": "4c1be62e687a3504",
+        "parent": "e884ba36b487444f",
+        "attrs": {
+          "turn": 2
+        },
+        "start": 1298.87060546875,
+        "ms": 873.674072265625,
+        "error": false
+      },
+      {
+        "name": "llm.generate",
+        "id": "d2c38ded07e4a77a",
+        "parent": "4c1be62e687a3504",
+        "attrs": {
+          "model": "deepseek-v4-pro",
+          "messages": 5,
+          "stop": "stop",
+          "input": 312,
+          "output": 40,
+          "cache_read": 1280
+        },
+        "start": 1299.098876953125,
+        "ms": 873.419921875,
+        "error": false
+      },
+      {
+        "name": "guard.citations",
+        "id": "5beb4287588c7839",
+        "parent": "e884ba36b487444f",
+        "attrs": {
+          "available": [
+            "kb-shipping-01",
+            "kb-returns-01",
+            "kb-warranty-01"
+          ],
+          "used": [
+            "kb-shipping-01"
+          ],
+          "valid": true
+        },
+        "start": 2172.568359375,
+        "ms": 0.111083984375,
+        "error": false
+      }
+    ]
+  }
+]

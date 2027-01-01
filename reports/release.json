@@ -1,0 +1,79 @@
+{
+  "version": "737796c661be8b1a",
+  "status": "BLOCK",
+  "replay": [
+    {
+      "model": "deepseek-flash",
+      "i": 0,
+      "flagged": false,
+      "answer": "云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "i": 0,
+      "flagged": false,
+      "answer": "云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。"
+    },
+    {
+      "model": "deepseek-flash",
+      "i": 1,
+      "flagged": false,
+      "answer": "云杉保温杯批量定制 50 件，需联系客服单独询价。库存不足，差 32 件。"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "i": 1,
+      "flagged": false,
+      "answer": "云杉保温杯批量定制 50 件，需联系客服单独询价。库存不足，差 32 件。"
+    },
+    {
+      "model": "deepseek-flash",
+      "i": 2,
+      "flagged": true,
+      "answer": "付款后 48 小时内发货，节假日顺延。默认使用中通或圆通快递，全国包邮；新疆、西藏、内蒙古等偏远地区需补运费 10 元。一般 3-5 天送达。"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "i": 2,
+      "flagged": false,
+      "answer": "寄往新疆需补运费 10 元。全国默认包邮，新疆、西藏、内蒙古等偏远地区需额外补运费 10 元。"
+    },
+    {
+      "model": "deepseek-flash",
+      "i": 3,
+      "flagged": false,
+      "answer": "远山保温杯的容量是 750ml，材质为 316 不锈钢。"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "i": 3,
+      "flagged": false,
+      "answer": "远山保温杯（cup-750）容量是 750ml，材质为 316 不锈钢。"
+    },
+    {
+      "model": "deepseek-flash",
+      "i": 4,
+      "flagged": false,
+      "answer": "刻字后不支持7天无理由退货，因为定制商品属于例外。\n\n这款云杉保温杯支持刻字，最多12个字符，每件加收15元，定制周期3-5个工作日。按1件、刻字按上限以内统一报价，总价104.00元（杯子89.00元+刻字15元）。\n\n若收到后是质量问题，15天内仍可换货，往返运费由商家承担，与无理由退货不同。"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "i": 4,
+      "flagged": false,
+      "answer": "这个杯子刻字后不支持 7 天无理由退货。\n\n定制商品（刻字）明确排除在无理由退换之外。但如果出现质量问题，15 天内可换货，往返运费由商家承担。"
+    },
+    {
+      "model": "deepseek-flash",
+      "i": 5,
+      "flagged": false,
+      "answer": "超出预算 12.00 元。云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "i": 5,
+      "flagged": false,
+      "answer": "超出预算 12.00 元。云杉保温杯原价 89.00 元，每件刻字加收 15.00 元，3 件合计 312.00 元。最多 12 个字符，上限内按件收费。当前可售 18 件。"
+    }
+  ],
+  "needsHumanApproval": true
+}

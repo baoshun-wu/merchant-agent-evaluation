@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+export const out=resolve(process.env.RESULTS||'lab-results');
+fs.mkdirSync(out,{recursive:true});
+export const save=(file,data)=>fs.writeFileSync(resolve(out,file+'.json'),JSON.stringify(data,null,2));
+export const live=process.argv.includes('--paid');
+Object.assign(process.env,{SHOP_AGENT_DB:':memory:', SHOP_LLM_MODEL:'deepseek-flash',SHOP_PROCESS_MODEL_LIMIT:live?(process.argv[1].endsWith('target.mjs')?'4':process.argv[1].endsWith('recheck.mjs')?'12':'36'):'0', SHOP_EMBEDDING_ENDPOINT:process.argv.includes('--bge')?'http://127.0.0.1:18761':'', SHOP_EMBEDDING_KEY:'', SHOP_PGVECTOR_URL:'', SHOP_REDIS_URL:'',SHOP_OTLP_TRACES:'',SHOP_TOOL_TRANSPORT:'local'});
+if(!live)process.env.SHOP_LLM_API_KEY='';
+await import('tsx');
+export const {answerChat,requestCount}=await import('../src/chat.ts');
+export const {defaults}=await import('../src/config.ts');
+export const {Chain}=await import('../src/trace.ts');
+export const {demoCatalog}=await import('../src/demo.ts');
+export const {retrieve}=await import('../src/rag.ts');

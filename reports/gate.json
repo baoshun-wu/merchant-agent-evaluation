@@ -1,0 +1,12 @@
+{
+  "revision": "806c2cf1529e",
+  "strict": true,
+  "before": 117,
+  "after": 120,
+  "regressions": [],
+  "status": "REVIEW",
+  "suggestions": [
+    "复核数值与政策原文"
+  ],
+  "failures": []
+}
