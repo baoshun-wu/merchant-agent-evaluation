@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+const baseline=read(new URL('../../reports/holdout-v1.json',import.meta.url));
+const current=read(resolve(process.env.RESULTS||'lab-results','holdout.json'));
+assert.equal(current.digest,'1b8819bb5182e45b577eb3dfa5aaf4df2ff0a4cfc1e6bfff0d8e92ccc6798088');
+assert.equal(current.digest,baseline.digest);
+assert.equal(baseline.rows.filter(x=>x.pass).length,68);
+assert.equal(current.rows.length,80);
+const regressions=baseline.rows.filter(x=>x.pass&&!current.rows[x.i]?.pass);
+assert.deepEqual(regressions,[],'Previously passing cases failed: '+regressions.map(x=>x.i));
+console.log('No regressions. Remaining failures: '+current.rows.filter(x=>!x.pass).map(x=>x.i));
