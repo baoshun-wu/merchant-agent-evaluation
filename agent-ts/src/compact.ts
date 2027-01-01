@@ -1,5 +1,5 @@
 export type Turn = { role: "user" | "assistant"; content: string };
-export type State = { cart?: import("./cartMemory").Cart; messages: Turn[]; summary: string; seen: string[]; expires: number };
+export type State = { stalePage?: string; pendingProduct?: boolean; cart?: import("./cartMemory").Cart; messages: Turn[]; summary: string; seen: string[]; expires: number };
 export function compactHistory(state: State, tokenBudget: number) {
   // 采用提取式摘要，不再在顾客响应路径上额外调用付费模型。
   let size = state.messages.reduce((s, t) => s + t.content.length, 0);

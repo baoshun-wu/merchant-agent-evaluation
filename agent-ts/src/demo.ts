@@ -57,7 +57,7 @@ export function scripted(question: string, id: string, history: string, fault?: 
     const budget = Number(q.match(/(\d+)\s*元/)?.[1] ?? 200);
     calls.push(fauxToolCall("searchProducts", { query: "杯", budget, custom: q.includes("刻字") }));
     if (q.includes("刻字"))
-      calls.push(fauxToolCall("calculateCustomPrice", { id: "cup-500", characters: 2 }));
+      calls.push(fauxToolCall("calculateCustomPrice", { id: pid, characters: 2 }));
   } else if (/库存|还剩/.test(q)) calls.push(fauxToolCall("checkStock", { id: pid }));
   else if (/容量|材质|规格|单价/.test(q)) calls.push(fauxToolCall("getProductDetail", { id: pid }));
   else if (/含刻字|刻字后.*[价钱]/.test(q))

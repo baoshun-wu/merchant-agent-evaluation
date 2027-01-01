@@ -40,6 +40,7 @@ test("自然语言换款优先于历史及旧页面商品，拒绝错报刻字�
   assert.match((await ask("它的容量呢？")).answer,/750ml/);
   assert.match((await ask("换成云杉杯，买2个含刻字合计多少钱？","cup-750")).answer,/208\.00/);
   assert.match((await ask("换成远山杯，含刻字合计多少钱？","cup-500")).answer,/不支持/);
+  assert.match((await ask("它的容量呢？","cup-500")).answer,/750ml/);
   assert.equal(requestCount(),0);
 });
 test("无法唯一确定换款对象时澄清，不能回退到旧报价",async()=>{

@@ -1,4 +1,5 @@
 import {correctFact} from "./checkFacts";
+import { resolveProduct, switchTarget } from "./switchProduct";
 import { updateCart, quoteQuestion } from "./cartMemory";
 import { createHash } from "node:crypto";
 import {
@@ -85,8 +86,8 @@ export function answerChat(input: Request, opts: Options = {}) {
   const key = sessionKey((opts.demo ? "demo:" : "live:") + (input.agent_id || "seller"), sid);
   return serial(key, async () => {
     const cfg = opts.settings ?? settings();
-    const q = input.message.trim(),
-      productId = input.context?.product_id ?? "";
+    const q = input.message.trim();
+    let productId = input.context?.product_id ?? "";
     const chain = new Chain(key, q, opts.demo ? "demo" : "live", opts.push, opts.parent);
     const signal = AbortSignal.any([
       AbortSignal.timeout(cfg.timeout * 1000),
@@ -98,8 +99,50 @@ export function answerChat(input: Request, opts: Options = {}) {
     try {
       const loading = chain.start("context.load");
       const state = await load(key, input.context?.history ?? []);
+      const catalog = opts.demo || opts.fixtureCatalog ? demoCatalog(opts.fault) : javaCatalog(signal, chain);
+      const allowed = process.env.SHOP_ALLOWED_TOOLS?.split(",").map(t => t.trim());
+      const reset = /清空|重新开始|忘掉之前/.test(q);
+      if (reset) {
+        state.stalePage = undefined;
+        state.pendingProduct = false;
+        state.cart = {};
+      }
+      // The chat widget can keep sending the original page ID after a verbal switch.
+      if (productId && productId === state.stalePage) productId = "";
+      else if (productId) state.stalePage = undefined;
+      const target = reset ? undefined : switchTarget(q, state.pendingProduct && !productId);
+      if (target !== undefined) {
+        const step = chain.start("context.resolve_product", loading);
+        const product = !allowed || allowed.includes("searchProducts")
+          ? await resolveProduct(target, catalog) : undefined;
+        chain.end(step, { matched: !!product });
+        const page = input.context?.product_id ?? state.stalePage ?? state.cart?.product;
+        state.stalePage = product?.id === page ? undefined : page;
+        state.pendingProduct = !product;
+        state.seen = product ? [product.id] : [];
+        state.cart = {};
+        state.summary = "";
+        state.messages = [];
+        productId = product?.id ?? "";
+        const unsupported = product && !product.is_custom && updateCart({}, q).custom;
+        if (!product || unsupported) {
+          const answer = product ? product.name + "不支持刻字，请选择其他可定制商品。"
+            : "请确认要换成哪款商品，并提供完整商品名称。";
+          const citations: Citation[] = product ? [{id:product.id,title:product.name,type:"product"}] : [];
+          if (product) state.cart = {product:product.id};
+          chain.end(loading, {messages:0});
+          if (!opts.eval) {
+            state.messages.push({role:"user",content:q},{role:"assistant",content:answer});
+            await save(key,state);
+          }
+          chain.finish("ok",answer,citations,!opts.eval);
+          return {v:1,trace_id:chain.row.id,session_id:sid,request_id:input.request_id,
+            answer,citations,usage:{prompt_tokens:0,completion_tokens:0},record:chain.row};
+        }
+      } else if (productId) state.pendingProduct = false;
       const prior=state.cart ?? state.messages.filter(m=>m.role==="user").reduce((c,m)=>updateCart(c,m.content),{});
       const cart=updateCart(prior,q,productId);
+      if (target !== undefined && productId) cart.product = productId;
       if(/清空|重新开始|忘掉之前/.test(q)){
         state.messages=[];state.summary="";state.seen=[];
       }
@@ -136,7 +179,7 @@ export function answerChat(input: Request, opts: Options = {}) {
       chain.row.model = demo ? "Pi Faux" : model.id;
       const parents = new Map<string, string>(),
         evidence = new Map<string, Citation>();
-      const catalog = opts.demo || opts.fixtureCatalog ? demoCatalog(opts.fault) : javaCatalog(signal, chain);
+
       const quotes = new Map<string, Quote>();
       const factsById=new Map<string,string>();
       const items = registry({
